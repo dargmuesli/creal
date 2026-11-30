@@ -1,3 +1,9 @@
+## [7.2.7](https://github.com/dargmuesli/creal/compare/7.2.6...7.2.7) (2026-11-30)
+
+### Bug Fixes
+
+* **deps:** update nuxt-vio to 23.1.11 ([#702](https://github.com/dargmuesli/creal/issues/702)) ([7058159](https://github.com/dargmuesli/creal/commit/7058159ae092f8ce12e900266661ad0fde255d5c))
+
 ## [7.2.6](https://github.com/dargmuesli/creal/compare/7.2.5...7.2.6) (2026-11-30)
 
 ### Bug Fixes
