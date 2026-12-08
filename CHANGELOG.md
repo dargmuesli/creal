@@ -1,3 +1,9 @@
+## [7.2.10](https://github.com/dargmuesli/creal/compare/7.2.9...7.2.10) (2026-12-08)
+
+### Bug Fixes
+
+* **docker:** drop the package managers from the production image ([#708](https://github.com/dargmuesli/creal/issues/708)) ([886cc7a](https://github.com/dargmuesli/creal/commit/886cc7a5077c64f69478270a117030c1877fa9e6))
+
 ## [7.2.9](https://github.com/dargmuesli/creal/compare/7.2.8...7.2.9) (2026-12-08)
 
 ### Bug Fixes
