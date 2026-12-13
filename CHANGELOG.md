@@ -1,3 +1,13 @@
+## [7.3.0](https://github.com/dargmuesli/creal/compare/7.2.10...7.3.0) (2026-12-13)
+
+### Features
+
+* **deps:** upgrade vio to v24 ([#709](https://github.com/dargmuesli/creal/issues/709)) ([01a126c](https://github.com/dargmuesli/creal/commit/01a126c0bc4f05db98e73bf325bc673e875e2d7e))
+
+### Bug Fixes
+
+* **docker:** seed skew protection from the latest image ([#710](https://github.com/dargmuesli/creal/issues/710)) ([b7baca8](https://github.com/dargmuesli/creal/commit/b7baca8a070a26dbd76751ec75dd76fcbf3e0057))
+
 ## [7.2.10](https://github.com/dargmuesli/creal/compare/7.2.9...7.2.10) (2026-12-08)
 
 ### Bug Fixes
