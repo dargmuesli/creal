@@ -31,6 +31,7 @@
 </template>
 
 <script setup lang="ts">
+import type { CrealTestimonial } from '#shared/types/creal'
 // remount on pagination changes so the top-level `await` below refetches
 definePageMeta({
   key: (route) => route.fullPath,

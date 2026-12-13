@@ -1,3 +1,4 @@
+import type { Paging } from '#shared/types/paging'
 export const getPaging = ({
   itemsCountOnPage,
   pagination,

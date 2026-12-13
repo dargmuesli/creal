@@ -1,9 +1,8 @@
-import { useEvent } from 'nitropack/runtime'
+import type { RequestEvent } from 'nuxt/server'
 
 import { throwError } from '#server/utils/error'
 
-export const useS3 = () => {
-  const event = useEvent()
+export const useS3 = (event: RequestEvent) => {
   const s3 = event.context.$s3
 
   if (!s3)

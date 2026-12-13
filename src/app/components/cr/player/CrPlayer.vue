@@ -165,6 +165,7 @@
 </template>
 
 <script setup lang="ts">
+import type { TrackListItem } from '#shared/types/player'
 import { PauseIcon, PlayIcon } from '@heroicons/vue/24/outline'
 
 const store = useStore()

@@ -1,3 +1,4 @@
+import type { FetchPlaylist, Playlist } from '#shared/types/player'
 // Fetches a playlist by S3 prefix, following continuation tokens until the
 // listing is complete.
 export const fetchPlaylistData = async (prefix?: string): Promise<Playlist> => {

@@ -60,6 +60,7 @@
 </template>
 
 <script setup lang="ts">
+import type { Playlist } from '#shared/types/player'
 const store = useStore()
 const { t } = useI18n()
 const localePath = useLocalePath()

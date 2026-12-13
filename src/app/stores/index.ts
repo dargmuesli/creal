@@ -1,3 +1,4 @@
+import type { PlayerData } from '#shared/types/player'
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 

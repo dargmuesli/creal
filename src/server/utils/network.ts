@@ -1,24 +1,30 @@
-import {
-  getHost,
-  getServiceHref,
-} from '@dargmuesli/nuxt-vio/shared/utils/networking'
-import { useEvent } from 'nitropack/runtime'
+import { useGetServiceHref } from '@dargmuesli/nuxt-vio/server/utils/networking'
+import { createError, useRuntimeConfig, type RequestEvent } from 'nuxt/server'
 
-export const useProxy = () => {
-  const event = useEvent()
+export const useProxy = (event: RequestEvent) => {
   const config = useRuntimeConfig()
+  const getServiceHref = useGetServiceHref({ event })
 
   return async <T>(f: () => Promise<T>) => {
     if (config.public.vio.stagingHost) {
-      return await $fetch<ReturnType<typeof f>>(
-        getServiceHref({
-          host: getHost(event),
-          isServer: true,
-          name: 'creal',
-          services: config.public.vio.services,
-          stagingHost: config.public.vio.stagingHost,
-        }) + (event.node.req.url ?? ''),
+      const response = await fetch(
+        getServiceHref({ name: 'creal' }) +
+          event.url.pathname +
+          event.url.search,
       )
+
+      if (!response.ok) {
+        throw createError({
+          status: response.status,
+          statusText: response.statusText,
+        })
+      }
+
+      return (
+        response.headers.get('content-type')?.includes('json')
+          ? await response.json()
+          : await response.text()
+      ) as T
     }
 
     return await f()

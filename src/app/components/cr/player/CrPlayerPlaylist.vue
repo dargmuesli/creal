@@ -21,6 +21,7 @@
 </template>
 
 <script setup lang="ts">
+import type { Cover, Playlist } from '#shared/types/player'
 const { playlist, playlistPath = undefined } = defineProps<{
   playlist: Playlist
   playlistPath?: string

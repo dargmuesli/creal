@@ -77,6 +77,7 @@
 </template>
 
 <script setup lang="ts">
+import type { CrealTestimonial } from '#shared/types/creal'
 import { marked } from 'marked'
 
 const { testimonial } = defineProps<{

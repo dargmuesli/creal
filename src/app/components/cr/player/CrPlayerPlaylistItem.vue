@@ -63,6 +63,7 @@
 </template>
 
 <script setup lang="ts">
+import type { PlaylistItem } from '#shared/types/player'
 import prettyBytes from 'pretty-bytes'
 
 const store = useStore()
