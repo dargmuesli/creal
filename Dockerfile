@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
 # the image whose skew protection storage seeds this build
-ARG SKEW_PROTECTION_SOURCE_IMAGE=ghcr.io/dargmuesli/creal:latest@sha256:83117f31d481a7802b2bd35473c85350291c5bd80ba8fe27ccb6ae17b1e2e50d
+ARG SKEW_PROTECTION_SOURCE_IMAGE=ghcr.io/dargmuesli/creal:latest
 
 # <DEPENDENCIES>
 FROM ghcr.io/dargmuesli/creal-strapi:5.0.16@sha256:83d01faeb5a183067d8f0bb73c6c7e7eed49d482fa7037b62785d86f5e89a012
