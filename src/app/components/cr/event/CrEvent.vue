@@ -126,6 +126,7 @@
 </template>
 
 <script setup lang="ts">
+import type { CrealGig } from '#shared/types/creal'
 import type { CollectionItem } from '@dargmuesli/nuxt-vio/shared/types/fetch'
 import { marked } from 'marked'
 

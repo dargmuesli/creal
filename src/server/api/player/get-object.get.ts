@@ -1,15 +1,19 @@
 import { GetObjectCommand } from '@aws-sdk/client-s3'
-import { defineEventHandler } from 'nuxt/server'
-import { useEvent } from 'nitropack/runtime'
-import { parseURL, parseQuery } from 'ufo'
+import {
+  createError,
+  defineEventHandler,
+  getQuery,
+  useRuntimeConfig,
+  type RequestEvent,
+} from 'nuxt/server'
 
 import { useS3 } from '#server/utils/dependencies/aws'
 import { useProxy } from '#server/utils/network'
 
-export default defineEventHandler(async () => {
+export default defineEventHandler(async (event) => {
   const runtimeConfig = useRuntimeConfig()
-  const proxy = useProxy()
-  const getObject = useGetObject()
+  const proxy = useProxy(event)
+  const getObject = useGetObject(event)
 
   if (runtimeConfig.public.vio.proxy) {
     return await proxy(getObject)
@@ -18,13 +22,11 @@ export default defineEventHandler(async () => {
   return await getObject()
 })
 
-const useGetObject = () => {
-  const event = useEvent()
+const useGetObject = (event: RequestEvent) => {
   const config = useRuntimeConfig()
-  const { client: s3 } = useS3()
+  const { client: s3 } = useS3(event)
 
-  const { req } = event.node
-  const key = parseQuery(parseURL(req.url).search).key
+  const { key } = getQuery(event)
 
   if (!key || Array.isArray(key)) {
     throw createError({

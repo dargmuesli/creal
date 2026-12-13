@@ -1,4 +1,6 @@
+import type { useGetServiceHref } from '@dargmuesli/nuxt-vio/server/utils/networking'
 import { defu } from 'defu'
+import { useRuntimeConfig } from 'nuxt/server'
 import { parseURL } from 'ufo'
 
 // The S3 endpoint lives on a third-party domain rather than on a subdomain of this site, so it is not a registered service and has to be assembled by hand.

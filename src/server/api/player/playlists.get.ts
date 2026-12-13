@@ -1,10 +1,12 @@
 import { ListObjectsV2Command } from '@aws-sdk/client-s3'
 import { consola } from 'consola'
 import {
+  createError,
   defineEventHandler,
   getQuery,
   type RequestEvent,
   setResponseStatus,
+  useRuntimeConfig,
 } from 'nuxt/server'
 
 import { useS3 } from '#server/utils/dependencies/aws'
@@ -18,7 +20,7 @@ import type {
 
 export default defineEventHandler(async (event) => {
   const runtimeConfig = useRuntimeConfig()
-  const proxy = useProxy()
+  const proxy = useProxy(event)
   const fetchPlaylist = useFetchPlaylist(event)
 
   if (runtimeConfig.public.vio.proxy) {
@@ -90,7 +92,7 @@ const getPlaylist = (playlistDataExtended: PlaylistExtended): Playlist => {
 
 const useFetchPlaylist = (event: RequestEvent) => {
   const config = useRuntimeConfig()
-  const { client: s3 } = useS3()
+  const { client: s3 } = useS3(event)
 
   const urlSearchParams = getQuery(event)
 

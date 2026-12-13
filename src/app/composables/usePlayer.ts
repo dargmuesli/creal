@@ -1,3 +1,4 @@
+import type { Playlist, PlaylistItem } from '#shared/types/player'
 export const usePlayer = () => {
   const router = useRouter()
   const route = useRoute()

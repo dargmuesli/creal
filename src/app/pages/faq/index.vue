@@ -40,6 +40,7 @@
 </template>
 
 <script setup lang="ts">
+import type { CrealFaq } from '#shared/types/creal'
 import { htmlToText } from 'html-to-text'
 import { marked } from 'marked'
 

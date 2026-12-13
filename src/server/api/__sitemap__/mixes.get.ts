@@ -1,7 +1,9 @@
 import { ListObjectsV2Command } from '@aws-sdk/client-s3'
-import { defineCachedEventHandler } from 'nitropack/runtime'
+import { defineCachedHandler } from 'nitro/cache'
+import { useRuntimeConfig, type RequestEvent } from 'nuxt/server'
 import type { SitemapUrl } from '#sitemap/types'
 
+import { PLAYER_PREFIX } from '#shared/utils/constants'
 import { useS3 } from '#server/utils/dependencies/aws'
 
 import {
@@ -17,12 +19,14 @@ const toSitemapUrl = (loc: string): SitemapUrl => ({
 
 const listPlaylistLevel = async ({
   bucket,
+  event,
   playlistPath,
 }: {
   bucket: string
+  event: RequestEvent
   playlistPath: string | undefined
 }) => {
-  const { client: s3 } = useS3()
+  const { client: s3 } = useS3(event)
   const prefix = PLAYER_PREFIX + (playlistPath ? `${playlistPath}/` : '')
   const collectionPaths: string[] = []
   const trackNames: string[] = []
@@ -62,7 +66,9 @@ const listPlaylistLevel = async ({
   return { collectionPaths, trackNames }
 }
 
-const fetchMixSitemapUrls = async (): Promise<SitemapUrl[]> => {
+const fetchMixSitemapUrls = async (
+  event: RequestEvent,
+): Promise<SitemapUrl[]> => {
   const bucket = useRuntimeConfig().public.creal.s3.bucket
   const urls = [toSitemapUrl(getCollectionPath())]
   const playlistPathQueue: (string | undefined)[] = [undefined]
@@ -71,6 +77,7 @@ const fetchMixSitemapUrls = async (): Promise<SitemapUrl[]> => {
     const playlistPath = playlistPathQueue[i]
     const { collectionPaths, trackNames } = await listPlaylistLevel({
       bucket,
+      event,
       playlistPath,
     })
 
@@ -91,7 +98,7 @@ const fetchMixSitemapUrls = async (): Promise<SitemapUrl[]> => {
 // so this is cached independently of and longer than the sitemap module's
 // own `cacheMaxAgeSeconds`. Mixes are added infrequently, and this avoids
 // re-crawling the whole tree every time the sitemap cache itself expires.
-export default defineCachedEventHandler(fetchMixSitemapUrls, {
+export default defineCachedHandler(fetchMixSitemapUrls, {
   getKey: () => 'urls',
   maxAge: 60 * 60 * 24, // 1 day
   name: 'sitemap-mixes',

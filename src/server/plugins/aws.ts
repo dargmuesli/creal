@@ -1,7 +1,10 @@
-import { consola } from 'consola'
 import { S3Client } from '@aws-sdk/client-s3'
+import { DARGSTACK_SECRET_UNUSED_THIRD_PARTY } from '@dargmuesli/nuxt-vio/server/utils/dependencies/dargstack'
+import { consola } from 'consola'
+import { definePlugin } from 'nitro'
+import { useRuntimeConfig, type RequestEvent } from 'nuxt/server'
 
-export default defineNitroPlugin((nitroApp) => {
+export default definePlugin((nitroApp) => {
   const runtimeConfig = useRuntimeConfig()
 
   if (!runtimeConfig.creal.s3.accessKey.id) {
@@ -47,6 +50,6 @@ export default defineNitroPlugin((nitroApp) => {
   })
 
   nitroApp.hooks.hook('request', (event) => {
-    event.context.$s3 = s3
+    ;(event as RequestEvent).context.$s3 = s3
   })
 })

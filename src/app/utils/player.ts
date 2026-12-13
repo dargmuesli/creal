@@ -1,3 +1,4 @@
+import type { Cover, PlaylistItem } from '#shared/types/player'
 export const getSignedUrl = async ({
   playlistItem,
   playlistPath,
