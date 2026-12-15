@@ -1,3 +1,9 @@
+## [7.3.1](https://github.com/dargmuesli/creal/compare/7.3.0...7.3.1) (2026-12-15)
+
+### Bug Fixes
+
+* **deps:** update playwright monorepo to v1.66.0 ([d1966ca](https://github.com/dargmuesli/creal/commit/d1966cac926b650e39184096e20981d6cd171832))
+
 ## [7.3.0](https://github.com/dargmuesli/creal/compare/7.2.10...7.3.0) (2026-12-13)
 
 ### Features
