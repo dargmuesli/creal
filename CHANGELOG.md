@@ -1,3 +1,9 @@
+## [7.3.2](https://github.com/dargmuesli/creal/compare/7.3.1...7.3.2) (2026-12-15)
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([e03e42a](https://github.com/dargmuesli/creal/commit/e03e42a778c99d7d93a3a297798123ab65b10d80))
+
 ## [7.3.1](https://github.com/dargmuesli/creal/compare/7.3.0...7.3.1) (2026-12-15)
 
 ### Bug Fixes
