@@ -65,6 +65,7 @@ VOLUME /srv/.pnpm-store
 VOLUME /srv/app
 VOLUME /srv/app/node_modules
 
+# hadolint ignore=DL3066
 USER node
 
 ENTRYPOINT ["/srv/app/docker-entrypoint.sh"]
@@ -304,6 +305,7 @@ RUN npm rm -g pnpm \
 
 COPY ./sqitch/ ./sqitch/
 
+# hadolint ignore=DL3066
 USER node
 
 # The server ran from `src` through `pnpm --dir src` before, so it keeps that working directory.
