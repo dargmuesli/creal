@@ -38,9 +38,20 @@ ENV CI=false
 # Update and install dependencies.
 # - `libdbd-pg-perl postgresql-client sqitch` is required by the entrypoint
 # - `mkcert` is required by the development server's certificates
+# renovate: datasource=deb distro=debian depName=libdbd-pg-perl suite=trixie
+ENV LIBDBD_PG_PERL_VERSION="3.18.0-1+b3"
+# renovate: datasource=deb distro=debian depName=mkcert suite=trixie
+ENV MKCERT_VERSION="1.4.4-1+b18"
+# renovate: datasource=deb distro=debian depName=postgresql-client suite=trixie
+ENV POSTGRESQL_CLIENT_VERSION="17+278+deb13u1"
+# renovate: datasource=deb distro=debian depName=sqitch suite=trixie
+ENV SQITCH_VERSION="1.5.2-1"
 RUN apt-get update \
     && apt-get install --no-install-recommends -y \
-        libdbd-pg-perl mkcert postgresql-client sqitch \
+        libdbd-pg-perl="${LIBDBD_PG_PERL_VERSION}" \
+        mkcert="${MKCERT_VERSION}" \
+        postgresql-client="${POSTGRESQL_CLIENT_VERSION}" \
+        sqitch="${SQITCH_VERSION}" \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* \
     && mkdir \
@@ -147,8 +158,12 @@ ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
 
 WORKDIR /srv/app/
 
+# renovate: datasource=deb distro=ubuntu depName=mkcert suite=noble
+ENV MKCERT_VERSION="1.4.4-1ubuntu3.2"
 RUN npm i -g pnpm \
-  && apt update && apt install mkcert
+  && apt-get update \
+  && apt-get install --no-install-recommends -y mkcert="${MKCERT_VERSION}" \
+  && rm -rf /var/lib/apt/lists/*
 
 
 ########################
@@ -266,10 +281,20 @@ ENV NODE_ENV=production
 # Update and install dependencies.
 # - `libdbd-pg-perl postgresql-client sqitch` is required by the entrypoint
 # - `wget` is required by the healthcheck
+# renovate: datasource=deb distro=debian depName=libdbd-pg-perl suite=trixie
+ENV LIBDBD_PG_PERL_VERSION="3.18.0-1+b3"
+# renovate: datasource=deb distro=debian depName=postgresql-client suite=trixie
+ENV POSTGRESQL_CLIENT_VERSION="17+278+deb13u1"
+# renovate: datasource=deb distro=debian depName=sqitch suite=trixie
+ENV SQITCH_VERSION="1.5.2-1"
+# renovate: datasource=deb distro=debian depName=wget suite=trixie
+ENV WGET_VERSION="1.25.0-2"
 RUN apt-get update \
     && apt-get install --no-install-recommends -y \
-        libdbd-pg-perl postgresql-client sqitch \
-        wget \
+        libdbd-pg-perl="${LIBDBD_PG_PERL_VERSION}" \
+        postgresql-client="${POSTGRESQL_CLIENT_VERSION}" \
+        sqitch="${SQITCH_VERSION}" \
+        wget="${WGET_VERSION}" \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
@@ -286,7 +311,7 @@ WORKDIR /srv/app/src
 
 ENTRYPOINT ["/srv/app/docker-entrypoint.sh"]
 CMD ["node", "node/server/node.mjs"]
-HEALTHCHECK --interval=10s CMD wget -O /dev/null http://localhost:3000/api/healthcheck || exit 1
+HEALTHCHECK --interval=10s CMD ["wget", "-O", "/dev/null", "http://localhost:3000/api/healthcheck"]
 EXPOSE 3000
 LABEL org.opencontainers.image.source="https://github.com/dargmuesli/creal"
 LABEL org.opencontainers.image.description="DJ cReal's website."
