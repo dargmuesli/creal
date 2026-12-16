@@ -1,3 +1,9 @@
+## [7.3.3](https://github.com/dargmuesli/creal/compare/7.3.2...7.3.3) (2026-12-16)
+
+### Bug Fixes
+
+* **docker:** resolve dockerfile lint findings ([#711](https://github.com/dargmuesli/creal/issues/711)) ([4e349c4](https://github.com/dargmuesli/creal/commit/4e349c4a56dc77f1202de3a25e559c70a1417c59))
+
 ## [7.3.2](https://github.com/dargmuesli/creal/compare/7.3.1...7.3.2) (2026-12-15)
 
 ### Bug Fixes
