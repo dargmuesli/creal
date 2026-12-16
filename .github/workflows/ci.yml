@@ -39,6 +39,7 @@ jobs:
     with:
       BUILD_ADD_HOSTS: |
         app.localhost=127.0.0.1
+      LINT: true
       TAG: ${{ needs.release_semantic_dry.outputs.new_release_version }}
   release_semantic:
     needs: build
