@@ -4,7 +4,7 @@
 ARG SKEW_PROTECTION_SOURCE_IMAGE=ghcr.io/dargmuesli/creal:latest
 
 # <DEPENDENCIES>
-FROM ghcr.io/dargmuesli/creal-strapi:5.0.18@sha256:b877441ba43e5d58fc4dccca621af0d8f243e210b3cd0b3e8c56b15e68e5c4e1
+FROM ghcr.io/dargmuesli/creal-strapi:5.0.20@sha256:57b5f2fd095b33330a268de2c78bb9f4b0aebd9cf388e03919e3b515c9b7a0e0
 # </DEPENDENCIES>
 
 FROM ${SKEW_PROTECTION_SOURCE_IMAGE} AS skew-protection-source
@@ -12,7 +12,7 @@ FROM ${SKEW_PROTECTION_SOURCE_IMAGE} AS skew-protection-source
 #############
 # Create base image.
 
-FROM node:26.15.0-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS base-image
+FROM node:26.15.1-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS base-image
 
 # The `CI` environment variable must be set for pnpm to run in headless mode
 ENV CI=true
