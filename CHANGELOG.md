@@ -1,3 +1,9 @@
+## [7.3.4](https://github.com/dargmuesli/creal/compare/7.3.3...7.3.4) (2026-12-24)
+
+### Bug Fixes
+
+* **mixes:** keep the trailing slash on collection links ([#713](https://github.com/dargmuesli/creal/issues/713)) ([e9717ac](https://github.com/dargmuesli/creal/commit/e9717ace65d3f7cb29e836a72d78d1c3a44a867d))
+
 ## [7.3.3](https://github.com/dargmuesli/creal/compare/7.3.2...7.3.3) (2026-12-16)
 
 ### Bug Fixes
