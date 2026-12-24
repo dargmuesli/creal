@@ -63,7 +63,7 @@
 import type { Playlist } from '#shared/types/player'
 const store = useStore()
 const { t } = useI18n()
-const localePath = useLocalePath()
+const localeCollectionPath = useLocaleCollectionPath()
 const route = useRoute()
 const { play, download, share } = usePlayer()
 // Captured synchronously: navigateTo() needs the Nuxt app context, which
@@ -123,13 +123,10 @@ const init = async () => {
     // URL instead of silently rendering the wrong thing. This re-enters
     // init() via the route watcher with a definitive collection route.
     await nuxtApp.runWithContext(() =>
-      navigateTo(
-        localePath({ path: getCollectionPath(routePathParts.value.join('/')) }),
-        {
-          redirectCode: 301,
-          replace: true,
-        },
-      ),
+      navigateTo(localeCollectionPath(routePathParts.value.join('/')), {
+        redirectCode: 301,
+        replace: true,
+      }),
     )
     return
   }
@@ -156,7 +153,7 @@ const titleHead = computed(() =>
 const getPlaylistPath = (name: string) =>
   joinPathSegments(resolvedPlaylistPath.value, name)
 const getPlaylistLink = (name: string) =>
-  localePath({ path: getCollectionPath(getPlaylistPath(name)) })
+  localeCollectionPath(getPlaylistPath(name))
 
 // computations
 const routePathParts = computed(() => {
@@ -180,9 +177,7 @@ const breadcrumbPrefixes = computed(() => {
   // current page — don't also list it as a prefix, or it shows up twice.
   if (!resolvedPlaylistPath.value) return
 
-  const prefixes = [
-    { name: title.value, to: localePath({ path: getCollectionPath() }) },
-  ]
+  const prefixes = [{ name: title.value, to: localeCollectionPath() }]
   const playlistPathParts = resolvedPlaylistPath.value.split('/')
   // The deepest playlist segment is the current page (rendered via the slot
   // below), regardless of whether a track within it is also deep-linked —
@@ -194,7 +189,7 @@ const breadcrumbPrefixes = computed(() => {
 
     prefixes.push({
       name: playlistPathParts[index]!,
-      to: localePath({ path: getCollectionPath(playlistPath) }),
+      to: localeCollectionPath(playlistPath),
     })
   }
 

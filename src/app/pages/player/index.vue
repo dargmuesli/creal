@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const localePath = useLocalePath()
+const localeCollectionPath = useLocaleCollectionPath()
 const route = useRoute()
 
 const playlist =
@@ -9,9 +10,9 @@ const track =
 
 // Redirects legacy query-param links to the new path-based /mixes scheme.
 await navigateTo(
-  localePath({
-    path: track ? getTrackPath(playlist, track) : getCollectionPath(playlist),
-  }),
+  track
+    ? localePath({ path: getTrackPath(playlist, track) })
+    : localeCollectionPath(playlist),
   { redirectCode: 301 },
 )
 </script>
