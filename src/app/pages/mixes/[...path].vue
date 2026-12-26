@@ -113,7 +113,16 @@ const init = async () => {
   isLoading.value = true
 
   const { playlistPath, track } = resolveRoutePath()
-  const playlistDataFetch = await fetchPlaylistData(playlistPath)
+  const playlistDataFetch = await fetchPlaylistData(playlistPath).catch(
+    (error) => {
+      // Without this, a missing collection renders "no items" with status 200.
+      if (error?.status === 404) {
+        throw createError({ status: 404, statusText: 'Not Found', fatal: true })
+      }
+
+      throw error
+    },
+  )
 
   if (requestId !== initRequestId) return
 
