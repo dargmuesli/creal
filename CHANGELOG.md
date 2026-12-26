@@ -1,3 +1,9 @@
+## [7.3.5](https://github.com/dargmuesli/creal/compare/7.3.4...7.3.5) (2026-12-26)
+
+### Bug Fixes
+
+* **mixes:** respond with 404 for missing collections ([#714](https://github.com/dargmuesli/creal/issues/714)) ([004bdc7](https://github.com/dargmuesli/creal/commit/004bdc76261a4332c902a36bba55ebfee94e5853))
+
 ## [7.3.4](https://github.com/dargmuesli/creal/compare/7.3.3...7.3.4) (2026-12-24)
 
 ### Bug Fixes
