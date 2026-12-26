@@ -135,6 +135,12 @@ const useFetchPlaylist = (event: RequestEvent) => {
     if (!data) return
 
     if (!data.Contents?.length && !data.CommonPrefixes?.length) {
+      // An empty collection still lists its folder marker object, so an empty
+      // listing under a prefix means the collection does not exist.
+      if (paramPrefix) {
+        throw createError({ status: 404, statusText: 'Playlist not found' })
+      }
+
       setResponseStatus(event, 204)
       return null
     }
