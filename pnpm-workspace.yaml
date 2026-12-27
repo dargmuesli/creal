@@ -10,6 +10,10 @@ allowBuilds:
   sharp: false
   unrs-resolver: false
   vue-demi: false
+hoistPattern:
+  - '*'
+  # Nuxt resolves `@sentry/nuxt/module` from its own directory before the vio layer's, reaching the hidden hoist, so the hoisted Sentry of `tests` builds the app against a different Sentry runtime # TODO: remove once Nuxt resolves a layer's modules from the layer first
+  - '!@sentry/*'
 minimumReleaseAgeExclude:
   - '@dargmuesli/nuxt-vio@24.0.0-beta.6'
   - '@dargmuesli/nuxt-vio-testing@24.0.0-beta.3'
