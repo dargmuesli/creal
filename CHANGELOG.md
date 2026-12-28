@@ -1,3 +1,9 @@
+## [7.4.2](https://github.com/dargmuesli/creal/compare/7.4.1...7.4.2) (2026-12-28)
+
+### Bug Fixes
+
+* **deps:** update nuxt-vio to 24.0.0-beta.7 ([#716](https://github.com/dargmuesli/creal/issues/716)) ([f481710](https://github.com/dargmuesli/creal/commit/f4817104b223bcb90e5e0f57a866700df2634e44))
+
 ## [7.4.1](https://github.com/dargmuesli/creal/compare/7.4.0...7.4.1) (2026-12-28)
 
 ### Bug Fixes
