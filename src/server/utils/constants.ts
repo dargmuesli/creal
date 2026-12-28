@@ -47,9 +47,12 @@ export const GET_CSP = ({
         hrefS3, // music
       ],
       'report-to': 'sentry',
+      // Cloudflare injects an inline script for its JavaScript detections and only takes over the nonce from `script-src`, not from `script-src-elem`.
+      'script-src': ["'nonce-{{nonce}}'"],
       'style-src': [
         "'unsafe-inline'", // TODO: remove when Nuxt loading indicator and headlessui (Dialog) work without it
       ],
+      'worker-src': ["'self'"], // skew protection's service worker
     },
     {
       // Sentry (vio only wires this in automatically for static builds)
