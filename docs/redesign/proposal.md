@@ -39,7 +39,7 @@ Do differently:
 
 ## Design direction
 
-- Use the logo and `#ecc94b`. Everything else is open: typography, further colors, layout, motion.
+- Use the logo and `#ecc94b`. Everything else is open: typography, further colors, layout, motion. Make deliberate choices instead of a generic dark landing page with cards and gradients.
 - Let footage and photos of real nights carry the site, large and dark, with little decoration around them.
 - cReal often plays where cameras are forbidden. Many entries will never have a photo, so typography has to carry them: a city name set large is the normal case, not the fallback.
 - Use yellow sparingly, so it marks what matters: play, book, live.
@@ -142,7 +142,7 @@ The navigation shows Mixes, Events and Booking, with Booking standing out.
 
 ## Consent and analytics
 
-- The consent dialog stays. Design it as part of the site: compact, accepting and declining equally easy, and never in front of the name or the play button on the first screen.
+- The consent dialog stays. Design it as part of the site: compact, accepting and declining equally easy, and never in front of the name, the play button or the booking button.
 - Google Analytics stays behind consent, as today. It can count started mixes, watched videos and sent bookings.
 - It only sees visitors who agree. Google Search Console adds the view from Google Search and needs nothing on the site.
 - If complete numbers are ever needed, analyze the server's access logs. The [regulator of Baden-Württemberg](https://www.baden-wuerttemberg.datenschutz.de/faq-zu-cookies-und-tracking-2/) describes how this works without consent (section 3.1).
@@ -161,6 +161,7 @@ The navigation shows Mixes, Events and Booking, with Booking standing out.
 - WCAG 2.2 AA, including text on photos and keyboard use of player and menu.
 - `#ecc94b` belongs on dark backgrounds, or works as a surface with dark text on it.
 - Respect reduced motion, and never start sound without a tap.
+- German texts run longer than English ones, so check layouts in both.
 - The first screen loads quickly on a phone on mobile data, despite video and photo. No audio loads before play is pressed.
 
 ## States to design

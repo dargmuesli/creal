@@ -113,6 +113,30 @@ English lives at the root and German under `/de`.
 - General photos: a tall color photo of cReal from behind at the decks (4000 × 6000), and a small black-and-white portrait with a raised hand (400 × 600).
 - Everything exists in German and English, except mix names.
 
+### Selected events
+
+- Karlsruhe, HfG, 6 June 2026
+- Hamburg, Beat Boutique, 16 May 2026
+- Potsdam, 18 September 2025
+- Hamburg, Reeperbahn, 30 August 2025
+- Cologne, 23 June 2023
+- Frankfurt, Goethe University, 3 June 2023
+- Berlin, Friedrichshain, 3 October 2018
+
+### Own mixes
+
+- Bounce Mix, June 2026
+- House to Acid Techno Mix, June 2025, recorded in Karlsruhe
+- D'n'b, 90s, House Mix, May 2022, recorded in Karlsruhe
+- Trap Mix (feat. discoders), May 2022, recorded in Karlsruhe
+- Future House Mix, July 2018, recorded at ARM in Kassel
+- Muesli-Mix #1, February 2017
+
+### Quotes, shortened from the testimonials
+
+- "He was super flexible with any mood and played the right music. We really had a lot of fun!" Annika Wiesner, organizer of a graduation ball
+- "Several people came up to me and thanked me for having cReal perform." Daniel Huhn, private host
+
 ## Where content comes from
 
 - Events, gigs, testimonials and FAQ: Strapi, editable without a release.
