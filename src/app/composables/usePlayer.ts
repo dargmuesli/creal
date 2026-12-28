@@ -1,7 +1,6 @@
 import type { Playlist, PlaylistItem } from '#shared/types/player'
 export const usePlayer = () => {
   const router = useRouter()
-  const route = useRoute()
   const localePath = useLocalePath()
   const store = useStore()
   const alertError = useAlertError()
@@ -93,7 +92,7 @@ export const usePlayer = () => {
     const saved = readSavedPlayback()
     if (!saved) return
 
-    if (isMixesTrackRoute(route.path)) return
+    if (store.playerData.currentTrack) return
 
     try {
       const { playlistPath, fileName } = parseTrackPath(saved.trackKey)

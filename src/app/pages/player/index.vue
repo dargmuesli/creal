@@ -1,6 +1,5 @@
 <script setup lang="ts">
 const localePath = useLocalePath()
-const localeCollectionPath = useLocaleCollectionPath()
 const route = useRoute()
 
 const playlist =
@@ -12,7 +11,7 @@ const track =
 await navigateTo(
   track
     ? localePath({ path: getTrackPath(playlist, track) })
-    : localeCollectionPath(playlist),
+    : localePath({ path: getCollectionPath(playlist) }),
   { redirectCode: 301 },
 )
 </script>

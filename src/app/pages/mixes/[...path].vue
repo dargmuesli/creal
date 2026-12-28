@@ -60,10 +60,13 @@
 </template>
 
 <script setup lang="ts">
+import { withoutTrailingSlash } from 'ufo'
+
 import type { Playlist } from '#shared/types/player'
+
 const store = useStore()
 const { t } = useI18n()
-const localeCollectionPath = useLocaleCollectionPath()
+const localePath = useLocalePath()
 const route = useRoute()
 const { play, download, share } = usePlayer()
 // Captured synchronously: navigateTo() needs the Nuxt app context, which
@@ -81,8 +84,14 @@ const playlistData = ref<Playlist>()
 const title = computed(() => t('titlePage'))
 
 // methods
-const getPathWithoutLastPart = (pathParts: string[]) =>
-  pathParts.slice(0, -1).join('/')
+const localeCollectionPath = (playlistPath?: string) =>
+  localePath({ path: getCollectionPath(playlistPath) })
+const isCollectionInPlaylist = (
+  playlistData: Playlist | undefined,
+  name: string | undefined,
+) =>
+  !!name &&
+  !!playlistData?.collections.some((collection) => collection.name === name)
 const isTrackInPlaylist = (
   playlistData: Playlist | undefined,
   trackCandidate: string | undefined,
@@ -91,54 +100,63 @@ const isTrackInPlaylist = (
   !!playlistData?.items.some(
     (playlistItem) => playlistItem.fileName === trackCandidate,
   )
-// A trailing slash unambiguously means "collection" (an S3 prefix), no
-// trailing slash means "track" (an S3 object key) — see getCollectionPath /
-// getTrackPath. This makes path resolution deterministic: there is never a
-// need to guess whether a URL segment names a folder or a file.
-const resolveRoutePath = () => {
+// Collection and track URLs look alike, so the parent listing decides which
+// one the last segment names. A name used by both opens the collection.
+const resolveRoute = async () => {
   const pathParts = routePathParts.value
-  const isCollectionRoute = pathParts.length === 0 || route.path.endsWith('/')
 
-  return isCollectionRoute
-    ? { playlistPath: pathParts.join('/') || undefined, track: undefined }
-    : {
-        playlistPath: getPathWithoutLastPart(pathParts) || undefined,
-        track: pathParts[pathParts.length - 1],
-      }
+  if (!pathParts.length) {
+    return { playlistData: await fetchPlaylistData(), playlistPath: undefined }
+  }
+
+  const name = pathParts[pathParts.length - 1]
+  const parentPath = pathParts.slice(0, -1).join('/') || undefined
+  const parentData = await fetchPlaylistData(parentPath)
+
+  if (isCollectionInPlaylist(parentData, name)) {
+    const playlistPath = pathParts.join('/')
+
+    return { playlistData: await fetchPlaylistData(playlistPath), playlistPath }
+  }
+
+  if (isTrackInPlaylist(parentData, name)) {
+    return { playlistData: parentData, playlistPath: parentPath, track: name }
+  }
+
+  throw createError({ status: 404, statusText: 'Not Found', fatal: true })
 }
 let initRequestId = 0
 
 const init = async () => {
   const requestId = ++initRequestId
-  isLoading.value = true
 
-  const { playlistPath, track } = resolveRoutePath()
-  const playlistDataFetch = await fetchPlaylistData(playlistPath).catch(
-    (error) => {
-      // Without this, a missing collection renders "no items" with status 200.
-      if (error?.status === 404) {
-        throw createError({ status: 404, statusText: 'Not Found', fatal: true })
-      }
-
-      throw error
-    },
-  )
-
-  if (requestId !== initRequestId) return
-
-  if (track && !isTrackInPlaylist(playlistDataFetch, track)) {
-    // Non-canonical URL (missing trailing slash) whose last segment isn't
-    // actually a track here either: redirect to the canonical collection
-    // URL instead of silently rendering the wrong thing. This re-enters
-    // init() via the route watcher with a definitive collection route.
+  if (route.path.length > 1 && route.path.endsWith('/')) {
+    // Former collection URLs had a trailing slash.
     await nuxtApp.runWithContext(() =>
-      navigateTo(localeCollectionPath(routePathParts.value.join('/')), {
-        redirectCode: 301,
-        replace: true,
-      }),
+      navigateTo(
+        { path: withoutTrailingSlash(route.path), query: route.query },
+        { redirectCode: 301, replace: true },
+      ),
     )
     return
   }
+
+  isLoading.value = true
+
+  const {
+    playlistData: playlistDataFetch,
+    playlistPath,
+    track,
+  } = await resolveRoute().catch((error) => {
+    // Without this, a missing collection renders "no items" with status 200.
+    if (error?.status === 404) {
+      throw createError({ status: 404, statusText: 'Not Found', fatal: true })
+    }
+
+    throw error
+  })
+
+  if (requestId !== initRequestId) return
 
   resolvedPlaylistPath.value = playlistPath
   playlistData.value = playlistDataFetch
@@ -166,9 +184,8 @@ const getPlaylistLink = (name: string) =>
 
 // computations
 const routePathParts = computed(() => {
-  // A trailing slash on the URL surfaces as a trailing empty segment here
-  // (e.g. `['Muesli Mix', '']`) — strip it so it can't corrupt playlistPath
-  // into a value with an embedded trailing slash.
+  // A trailing slash surfaces as an empty last segment until init()
+  // redirects it away.
   if (Array.isArray(route.params.path)) {
     return route.params.path.filter(Boolean)
   }
@@ -218,11 +235,21 @@ const currentLabel = computed(() => {
 watch(
   () => route.path,
   async () => {
-    const { playlistPath } = resolveRoutePath()
+    const pathParts = routePathParts.value
+    const name = pathParts[pathParts.length - 1]
+    const parentPath = pathParts.slice(0, -1).join('/') || undefined
 
-    // Skip the refetch when only the deep-linked track changed within the
-    // same playlist — the breadcrumb only reflects the playlist path anyway.
-    if (playlistPath === resolvedPlaylistPath.value) return
+    // Skip the refetch when the shown playlist stays the same, e.g. when
+    // playing a track only swaps the last segment of the URL.
+    if ((pathParts.join('/') || undefined) === resolvedPlaylistPath.value)
+      return
+    if (
+      parentPath === resolvedPlaylistPath.value &&
+      isTrackInPlaylist(playlistData.value, name) &&
+      !isCollectionInPlaylist(playlistData.value, name)
+    ) {
+      return
+    }
 
     await init()
   },
