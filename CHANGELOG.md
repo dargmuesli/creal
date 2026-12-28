@@ -1,3 +1,9 @@
+## [7.4.0](https://github.com/dargmuesli/creal/compare/7.3.5...7.4.0) (2026-12-28)
+
+### Features
+
+* **events:** distinguish gigs from their event ([#717](https://github.com/dargmuesli/creal/issues/717)) ([414e6db](https://github.com/dargmuesli/creal/commit/414e6dbeebc5d3893d43c0f0d6655ab060047c9b))
+
 ## [7.3.5](https://github.com/dargmuesli/creal/compare/7.3.4...7.3.5) (2026-12-26)
 
 ### Bug Fixes
