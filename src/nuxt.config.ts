@@ -93,6 +93,9 @@ export default defineNuxtConfig(
           },
         },
       },
+      seo: {
+        canonicalLowercase: false, // mix paths are case-sensitive S3 keys, so a lowercased canonical points at a 404
+      },
       site: {
         identity: {
           type: 'Person',
@@ -103,6 +106,7 @@ export default defineNuxtConfig(
         // Mixes come from S3, not Nuxt pages, and change independently of
         // deploys, so they're resolved by this source at runtime rather
         // than baked in at build time (which `zeroRuntime` would require).
+        exclude: ['/player'], // only redirects legacy links to /mixes
         sources: ['/api/__sitemap__/mixes'],
         zeroRuntime: false,
       },
