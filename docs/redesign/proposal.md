@@ -118,11 +118,29 @@ The navigation shows Mixes, Events and Booking, with Booking standing out.
 
 ## Analytics
 
-- Use Cloudflare Web Analytics: free, and [without cookies, local storage or fingerprinting](https://www.cloudflare.com/web-analytics/) according to Cloudflare. It shows visits, page views, referrers, countries, devices and loading times.
-- Use Google Search Console in addition. It covers only Google Search: which queries show the site, and how often it is clicked. It needs nothing on the site.
-- Neither shows how often a mix is played or a booking is sent, as Cloudflare does not support custom events. Bookings arrive by message anyway.
-- Before the banner goes, settle what else stores data on the visitor's device: the time zone cookie and the session recording that Sentry makes when an error occurs.
-- Name Cloudflare in the privacy policy, as cookieless analytics still process connection data.
+Analyze the server's own access logs, for example with GoAccess on the Traefik logs, and add Google Search Console.
+
+- This is the only option for which a German regulator describes in detail how to do without consent: [local log analysis, no external service, little data, no merging across devices](https://www.baden-wuerttemberg.datenschutz.de/faq-zu-cookies-und-tracking-2/) (LfDI Baden-Württemberg, section 3.1).
+- It shows visits, referrers, browsers and rough numbers of mix starts and booking requests, as both reach the server.
+- It misses page changes within the site, as these happen in the browser, and it has to filter out bots.
+- Shorten IP addresses, keep the logs briefly, and describe this in the privacy policy.
+- Search Console shows which Google searches lead to the site. It needs nothing on the site and covers no other traffic.
+
+Cloudflare Web Analytics is not the choice, although it uses no cookies.
+Its script reads loading times, address and referrer in the browser and sends them to Cloudflare.
+The [European Data Protection Board](https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-22023-technical-scope-art-53-eprivacy-directive_en) counts such scripts as access to the device (paragraph 33), whether or not cookies are involved.
+Consent is then needed unless an exemption applies, and the [German regulators](https://datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf) decline to grant one for audience measurement in general (paragraphs 87 to 92).
+
+## Doing without the cookie banner
+
+Replacing Google Analytics is not enough. Before the banner goes:
+
+- **Session recording and profiling by Sentry**: remove. Plain error reports are easier to justify, as the regulators name error-free delivery as something a visitor may want.
+- **Time zone cookie**: remove. Events show the time at the venue, so the visitor's time zone is not needed.
+- **Captcha**: load it only on the booking page, once the visitor starts to fill in the form.
+- **Playback position**: may stay, as it serves the player the visitor asked for. Store it only after play is pressed.
+
+This is a reading of the regulators' guidance, not legal advice.
 
 ## What must survive
 
