@@ -1,3 +1,9 @@
+## [7.4.1](https://github.com/dargmuesli/creal/compare/7.4.0...7.4.1) (2026-12-28)
+
+### Bug Fixes
+
+* **security:** allow skew protection worker and cloudflare script ([#718](https://github.com/dargmuesli/creal/issues/718)) ([1efd840](https://github.com/dargmuesli/creal/commit/1efd840616001680d79fcd7d19563d963eb4d7f7))
+
 ## [7.4.0](https://github.com/dargmuesli/creal/compare/7.3.5...7.4.0) (2026-12-28)
 
 ### Features
