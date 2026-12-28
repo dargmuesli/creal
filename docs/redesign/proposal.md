@@ -135,7 +135,7 @@ Consent is then needed unless an exemption applies, and the [German regulators](
 
 Replacing Google Analytics is not enough. Before the banner goes:
 
-- **Session recording and profiling by Sentry**: remove. Plain error reports are easier to justify, as the regulators name error-free delivery as something a visitor may want.
+- **Session recording and profiling by Sentry**: switch off. The live site has no Sentry address configured, so neither runs today, but both would start with one. Plain error reports are easier to justify, as the regulators name error-free delivery as something a visitor may want.
 - **Time zone cookie**: remove. Events show the time at the venue, so the visitor's time zone is not needed.
 - **Captcha**: load it only on the booking page, once the visitor starts to fill in the form.
 - **Playback position**: may stay, as it serves the player the visitor asked for. Store it only after play is pressed.
