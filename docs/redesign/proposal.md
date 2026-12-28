@@ -5,14 +5,17 @@ Do not look at the current site for layout or style.
 
 ## The goal
 
-Within five seconds, a visitor thinks: this is a serious DJ who has played places I respect.
+Within five seconds, a visitor thinks: this is a serious DJ who is booked all over the country.
 Everything else follows from that, in this order:
 
-1. **Impress**: the stage, the name, the places played.
+1. **Impress**: the stage in motion, the name, the cities played.
 2. **Prove it by ear**: one tap starts a set.
 3. **Turn it into a booking**: an easy way to ask for a date.
 
 Whatever serves none of the three is not on the site.
+
+The look speaks the language of a club, but it must not scare off someone planning a company party or a graduation ball.
+They should think "that is the quality I want", not "that is not for us".
 
 ## Reference
 
@@ -20,7 +23,7 @@ Whatever serves none of the three is not on the site.
 
 Take from it:
 
-- One stage photo across the whole first screen, with the artist name set huge on top.
+- One stage scene across the whole first screen, a silent video loop with a photo behind it, and the artist name set huge on top.
 - A single line for the sound, and a strip of the strongest credentials right below.
 - Dates set like a tour poster: large day, large name, small place.
 - Past highlights, picked by hand instead of listed in full.
@@ -29,6 +32,7 @@ Take from it:
 Do differently:
 
 - No follower or stream counts. cReal's proof is where cReal has played, not reach.
+- A far lighter video: the reference uses a file of 45 MB, on phones too.
 - Playback stays on the site instead of moving to embedded third-party players.
 - An empty list of upcoming dates must never be the first thing a section says.
 - It needs a look of its own: a visitor who knows both sites should not confuse them.
@@ -36,7 +40,8 @@ Do differently:
 ## Design direction
 
 - Use the logo and `#ecc94b`. Everything else is open: typography, further colors, layout, motion.
-- Let photos of real nights carry the site, large and dark, with little decoration around them.
+- Let footage and photos of real nights carry the site, large and dark, with little decoration around them.
+- cReal often plays where cameras are forbidden. Many entries will never have a photo, so typography has to carry them: a city name set large is the normal case, not the fallback.
 - Use yellow sparingly, so it marks what matters: play, book, live.
 - The ring and bar of the logo suggest a knob or a record. This may become a motif, for example for playback progress, if it stays recognizable.
 - Copy is short and confident. The humor may show in the artist story, nowhere else. German says "du".
@@ -56,17 +61,19 @@ The navigation shows Mixes, Events and Booking, with Booking standing out.
 
 ### Home
 
-1. **First screen**: stage photo, the name, a line for the sound, and two actions: listen and book.
-   Draft for the sound, taken from the latest sets: "House, Bounce & Acid Techno".
+1. **First screen**: the stage as a silent video loop, the name, a line for the sound, and two actions: listen and book.
+   The sound, in this order: "Acid Techno, Bounce, House".
    If an event is running or announced, it appears here.
-2. **Credentials**: four or five names, no explanations.
-   Draft: Chaos Communication Camp, Gulaschprogrammiernacht, Hamburg Pride, GMF Berlin, Beat Boutique Hamburg.
-3. **Listen**: one featured mix, large, with the night it was recorded at. It plays right there.
-4. **Played at**: five to seven highlights in tour poster style with photos, then a link to all events.
+2. **Cities**: a strip or a poster of names, large, without explanations.
+   Hamburg, Berlin, Cologne, Frankfurt, Karlsruhe, Potsdam, Kassel.
+   Well-known quarters add color where they exist, such as Reeperbahn in Hamburg and Friedrichshain in Berlin.
+3. **Listen**: one featured mix or video, large. It plays right there.
+4. **Played at**: five to seven highlights in tour poster style, led by city and quarter instead of event name, then a link to all events.
    Upcoming dates come first when there are any. Otherwise the section consists of highlights only, without a notice that nothing is planned.
-5. **Photos**: a few large ones of the booth, the crowd and cReal.
-6. **About**: three or four short paragraphs. Organizing events and rapping double times appear here as traits, not as services.
-7. **Voices**: one or two short quotes from the testimonials, set large.
+5. **Photos and footage**: a few large ones of the booth, the crowd and cReal.
+6. **Your event**: one calm section for everyone who is not a club. The music follows the occasion, from a company party to a graduation ball.
+   The quote from the graduation ball belongs here, as it praises exactly that: taking wishes and reading the mood.
+7. **About**: three or four short paragraphs. Organizing events and rapping double times appear here as traits, not as services.
 8. **Booking**: the call to action, repeated.
 
 ### Mixes
@@ -83,11 +90,15 @@ The navigation shows Mixes, Events and Booking, with Booking standing out.
 - It can be closed.
 - It keeps what it does today: playback across pages, resuming after a reload, lock screen controls, keyboard control.
 - It never covers content or the booking action.
+- It plays video as well as audio. A video opens large, shrinks to the compact player when the visitor moves on, and keeps playing.
+- Mixes and videos share one list, and a set that exists as both offers a switch.
 
 ### Events
 
 - Highlights first, with photo and a sentence. Then all events by year, compact.
-- A festival with several sets is one event, with its sets inside. A repeated festival shows its history, such as four editions of Gulaschprogrammiernacht.
+- City and quarter lead, the event name is secondary and may be missing: a night can be listed as "Berlin, private event".
+- Events can be filtered by city.
+- A festival with several sets is one event, with its sets inside.
 - An event links to its recording: "Listen to this night".
 - Upcoming events can be added to a calendar.
 - Entries without image or description must look intended: 6 of 23 have no image.
@@ -110,37 +121,33 @@ The navigation shows Mixes, Events and Booking, with Booking standing out.
 - **Song suggestions**, including the database and API that only serve them.
 - **FAQ**, including its content type in Strapi.
 - **Testimonials page**: the quotes move to Home and Booking.
-- **Google Analytics**, and with it the cookie banner. See below.
+- **DJ workshops**, which only the FAQ mentioned.
 - **Paging and breadcrumbs**: no list is long enough, and the site is flat.
-- **Fixed city list on Home**: the credentials replace it.
+- **Fixed city list on Home**: the cities played replace it, taken from the events.
 
 `/testimonials`, `/faq` and `/suggestions` redirect to Home.
 
-## Analytics
+## Video
 
-Analyze the server's own access logs, for example with GoAccess on the Traefik logs, and add Google Search Console.
+- **Loop on the first screen**: 10 to 15 seconds, no sound track, about 3 MB at most, in a landscape and a portrait version.
+  The photo shows first and stays for visitors who prefer reduced motion or save data. A pause button is required.
+  It is a static file of the site, so it can be cached.
+- **Recorded sets**: files in the same Cloudflare R2 storage as the mixes, played by the site's own player.
+  Delivery is free there, and storage costs [$0.0185 per GB and month beyond the first 10 GB](https://developers.cloudflare.com/r2/pricing/). The mixes take up 4.3 GB today.
+  At 5 Mbit/s, an hour of video is about 2.3 GB.
+- Offer two sizes per video, for example 1080p and 720p, as plain files do not adapt to the connection.
+  If viewers on phones struggle, [Cloudflare Stream](https://developers.cloudflare.com/stream/pricing/) does adapt, at $5 per 1,000 minutes stored and $1 per 1,000 minutes watched.
+- No embedded YouTube: it needs consent before it plays, and the site's security settings block foreign frames.
+- Only publish footage from events that allowed filming, or film at a booth without an audience.
 
-- This is the only option for which a German regulator describes in detail how to do without consent: [local log analysis, no external service, little data, no merging across devices](https://www.baden-wuerttemberg.datenschutz.de/faq-zu-cookies-und-tracking-2/) (LfDI Baden-Württemberg, section 3.1).
-- It shows visits, referrers, browsers and rough numbers of mix starts and booking requests, as both reach the server.
-- It misses page changes within the site, as these happen in the browser, and it has to filter out bots.
-- Shorten IP addresses, keep the logs briefly, and describe this in the privacy policy.
-- Search Console shows which Google searches lead to the site. It needs nothing on the site and covers no other traffic.
+## Consent and analytics
 
-Cloudflare Web Analytics is not the choice, although it uses no cookies.
-Its script reads loading times, address and referrer in the browser and sends them to Cloudflare.
-The [European Data Protection Board](https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-22023-technical-scope-art-53-eprivacy-directive_en) counts such scripts as access to the device (paragraph 33), whether or not cookies are involved.
-Consent is then needed unless an exemption applies, and the [German regulators](https://datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf) decline to grant one for audience measurement in general (paragraphs 87 to 92).
-
-## Doing without the cookie banner
-
-Replacing Google Analytics is not enough. Before the banner goes:
-
-- **Session recording and profiling by Sentry**: switch off. The live site has no Sentry address configured, so neither runs today, but both would start with one. Plain error reports are easier to justify, as the regulators name error-free delivery as something a visitor may want.
-- **Time zone cookie**: remove. Events show the time at the venue, so the visitor's time zone is not needed.
-- **Captcha**: load it only on the booking page, once the visitor starts to fill in the form.
-- **Playback position**: may stay, as it serves the player the visitor asked for. Store it only after play is pressed.
-
-This is a reading of the regulators' guidance, not legal advice.
+- The consent dialog stays. Design it as part of the site: compact, accepting and declining equally easy, and never in front of the name or the play button on the first screen.
+- Google Analytics stays behind consent, as today. It can count started mixes, watched videos and sent bookings.
+- It only sees visitors who agree. Google Search Console adds the view from Google Search and needs nothing on the site.
+- If complete numbers are ever needed, analyze the server's access logs. The [regulator of Baden-Württemberg](https://www.baden-wuerttemberg.datenschutz.de/faq-zu-cookies-und-tracking-2/) describes how this works without consent (section 3.1).
+- Show events in the time of the venue. This makes the time zone cookie unnecessary.
+- Load the captcha only on the booking page, once the visitor starts to fill in the form.
 
 ## What must survive
 
@@ -154,29 +161,32 @@ This is a reading of the regulators' guidance, not legal advice.
 - WCAG 2.2 AA, including text on photos and keyboard use of player and menu.
 - `#ecc94b` belongs on dark backgrounds, or works as a surface with dark text on it.
 - Respect reduced motion, and never start sound without a tap.
-- The first screen loads quickly on a phone on mobile data, despite the large photo. No audio loads before play is pressed.
+- The first screen loads quickly on a phone on mobile data, despite video and photo. No audio loads before play is pressed.
 
 ## States to design
 
 - Home and Events: event running, event announced, nothing planned. The last is today's situation, so design it first.
 - Player: closed, compact, expanded, loading, waiting for a tap, failed.
 - Mix: with and without tracklist, without cover.
+- Video: loop playing, paused, replaced by the photo; recorded set large and compact.
+- Event: with photo, without photo, without a public name.
+- Consent dialog: on a phone, on a large screen, and its settings.
 - Booking form: empty, invalid, sending, sent, failed. A failed form keeps its input.
 - Lists that failed to load, and the page for unknown addresses.
 - Long titles at a width of 360 px, such as "Gulaschprogrammiernacht".
 
 ## Content the design depends on
 
-- **A landscape stage photo of at least 2400 px width.** This decides the first impression. The largest existing photo is portrait and shows cReal from behind, and the event photos are around 1000 px wide. Original files may be larger.
-- The choice of credentials and highlights, and the line for the sound.
+- The stage photo, at least 2400 px wide in landscape, plus a crop for phones.
+- Raw footage for the loop.
+- The choice of highlights, with their quarters where these are well known.
 - The artist story.
 - For the six own mixes: length, sound, cover, and a tracklist where known.
-- In Strapi: a highlight mark and a mix link per event, and repeated festival entries turned into gigs.
+- In Strapi: separate fields for city and quarter, a highlight mark and a mix link per event, an optional event name, and repeated festival entries turned into gigs.
 - Permission of the photographers and of people who are recognizable.
 
 ## Later: only if there is demand
 
-- A short video loop of a set for the first screen.
 - A press kit with photos, artist story and logo.
 - Social profiles, once it is decided which ones represent cReal.
 

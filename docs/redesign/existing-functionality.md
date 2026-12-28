@@ -10,7 +10,7 @@ What should change is in [proposal.md](proposal.md).
 - Performs at hacker events, clubs, conferences, company parties, a pride parade and graduation balls.
 - The site lists 23 sets since 2018: 8 in Kassel, 6 in Karlsruhe, 3 in Hamburg, and one each in Baunatal, Berlin, Cologne, Frankfurt, Mildenberg and Potsdam.
 - Published mixes cover trap, house, future house, acid techno, drum and bass and 90s.
-- One FAQ answer mentions DJ workshops.
+- One FAQ answer offers DJ workshops. That is outdated: there are none.
 
 ## Fixed brand elements
 
