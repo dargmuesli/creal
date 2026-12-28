@@ -4,7 +4,7 @@
 ARG SKEW_PROTECTION_SOURCE_IMAGE=ghcr.io/dargmuesli/creal:latest
 
 # <DEPENDENCIES>
-FROM ghcr.io/dargmuesli/creal-strapi:5.0.20@sha256:57b5f2fd095b33330a268de2c78bb9f4b0aebd9cf388e03919e3b515c9b7a0e0
+FROM ghcr.io/dargmuesli/creal-strapi:5.0.23@sha256:a84bf837a1fea9c15d44edf45fc40a4d2ce5771fb7f703fd79fd7cf55390af3e
 # </DEPENDENCIES>
 
 FROM ${SKEW_PROTECTION_SOURCE_IMAGE} AS skew-protection-source
