@@ -89,33 +89,10 @@ type EventGroup = {
   gigs: CollectionItem<CrealGig>[]
 }
 
-// An event's own gigs may span different times, so a single event is placed
-// into one section (current/future/past) by the range covering all of them.
-const getEventRange = (eventGroup: EventGroup) => {
-  if (!eventGroup.gigs.length) {
-    return {
-      dateEnd: eventGroup.eventDisplay.dateEnd,
-      dateStart: eventGroup.eventDisplay.dateStart,
-    }
-  }
-
-  return {
-    dateEnd: new Date(
-      Math.max(
-        ...eventGroup.gigs.map((gig) =>
-          new Date(gig.dateEnd ?? gig.dateStart).getTime(),
-        ),
-      ),
-    ).toISOString(),
-    dateStart: new Date(
-      Math.min(
-        ...eventGroup.gigs.map((gig) => new Date(gig.dateStart).getTime()),
-      ),
-    ).toISOString(),
-  }
-}
+const getEventGroupRange = ({ eventDisplay, gigs }: EventGroup) =>
+  getEventRange({ event: eventDisplay, gigs })
 const isEventCurrent = (eventGroup: EventGroup) => {
-  const { dateEnd, dateStart } = getEventRange(eventGroup)
+  const { dateEnd, dateStart } = getEventGroupRange(eventGroup)
   const start = new Date(dateStart)
   const startPlus2h = new Date(start.getTime() + typicalSetLengthMilliseconds)
 
@@ -126,9 +103,9 @@ const isEventCurrent = (eventGroup: EventGroup) => {
   }
 }
 const isEventFuture = (eventGroup: EventGroup) =>
-  now.value < new Date(getEventRange(eventGroup).dateStart)
+  now.value < new Date(getEventGroupRange(eventGroup).dateStart)
 const isEventPast = (eventGroup: EventGroup) => {
-  const { dateEnd, dateStart } = getEventRange(eventGroup)
+  const { dateEnd, dateStart } = getEventGroupRange(eventGroup)
   const start = new Date(dateStart)
   const startPlus2h = new Date(start.getTime() + typicalSetLengthMilliseconds)
 
@@ -152,25 +129,17 @@ const eventGroups = computed<EventGroup[] | undefined>(() => {
         eventDisplay,
         gigs: [...(event.gigs ?? [])].sort(
           (gigA, gigB) =>
-            new Date(gigB.dateStart).getTime() -
-            new Date(gigA.dateStart).getTime(),
+            new Date(gigA.dateStart).getTime() -
+            new Date(gigB.dateStart).getTime(),
         ),
       }
     })
     .filter((eventGroup): eventGroup is EventGroup => !!eventGroup)
 })
 const eventsCurrent = computed(() => eventGroups.value?.filter(isEventCurrent))
-const eventsFuture = computed(() => {
-  const futureEventGroups = eventGroups.value?.filter(isEventFuture)
-  if (!futureEventGroups) return
-
-  return futureEventGroups
-    .map((eventGroup) => ({
-      ...eventGroup,
-      gigs: [...eventGroup.gigs].reverse(),
-    }))
-    .reverse()
-})
+const eventsFuture = computed(() =>
+  eventGroups.value?.filter(isEventFuture).reverse(),
+)
 const eventsPast = computed(() => eventGroups.value?.filter(isEventPast))
 
 // initialization

@@ -23,9 +23,13 @@
       >
         <i18n-t keypath="datetime" tag="span">
           <template #start>
-            <VioTime :datetime="crealEvent.dateStart" />
+            <!-- the set times are listed with the gigs -->
+            <span v-if="gigs.length" data-allow-mismatch="text">
+              {{ formatEventDays({ event: crealEvent, locale }) }}
+            </span>
+            <VioTime v-else :datetime="crealEvent.dateStart" />
           </template>
-          <template v-if="crealEvent.dateEnd" #end>
+          <template v-if="!gigs.length && crealEvent.dateEnd" #end>
             <i18n-t keypath="datetimeEnd" tag="span">
               <template #end>
                 <VioTime :datetime="crealEvent.dateEnd" />
@@ -40,9 +44,7 @@
           <CrLivePulse
             v-if="
               index === 0 &&
-              (crealEvent.dateEnd
-                ? now < new Date(crealEvent.dateEnd)
-                : now < new Date(crealEvent.dateStart))
+              now < new Date(eventRange.dateEnd ?? eventRange.dateStart)
             "
             class="absolute -left-9.75"
           />
@@ -77,7 +79,10 @@
         </div>
         <template v-if="gigs.length">
           <hr class="my-4 border-gray-700" />
-          <ul class="flex flex-col gap-3">
+          <div :id="`${id}-gigs`" class="mb-2 font-bold text-white">
+            {{ t('gigs', gigs.length) }}
+          </div>
+          <ul :aria-labelledby="`${id}-gigs`" class="flex flex-col gap-3">
             <li
               v-for="gig in gigs"
               :key="gig.documentId"
@@ -98,7 +103,10 @@
                   {{ t('datetimeLocation', { location: gig.location }) }}
                 </template>
               </i18n-t>
-              <div class="text-lg font-bold text-white">
+              <div
+                v-if="gig.title !== crealEvent.title"
+                class="text-lg font-bold text-white"
+              >
                 {{ gig.title }}
               </div>
               <!-- eslint-disable vue/no-v-html -->
@@ -108,15 +116,16 @@
                 v-html="marked(gig.description)"
               />
               <!-- eslint-enable vue/no-v-html -->
-              <VioLink
-                v-if="gig.url && gig.url !== ''"
-                :aria-label="t('details')"
-                :icon="false"
-                :is-colored="false"
-                :to="gig.url"
-              >
-                {{ t('details') }}
-              </VioLink>
+              <div v-if="gig.url && gig.url !== ''">
+                <VioLink
+                  :aria-label="t('details')"
+                  :icon="false"
+                  :is-colored="false"
+                  :to="gig.url"
+                >
+                  {{ t('details') }}
+                </VioLink>
+              </div>
             </li>
           </ul>
         </template>
@@ -144,11 +153,13 @@ const {
   index: number
 }>()
 
-const { t } = useI18n()
+const { locale, t } = useI18n()
 const getServiceHref = useGetServiceHref()
+const id = useId()
 const now = useNow()
 
 // computations
+const eventRange = computed(() => getEventRange({ event: crealEvent, gigs }))
 const imageSrc = computed(
   () =>
     getServiceHref({ allowInternal: false, name: 'creal-strapi' }) +
@@ -168,11 +179,13 @@ de:
   datetimeEnd: ' - {end}'
   datetimeLocation: '{location} ⋅ '
   details: Details
+  gigs: cReals Set | cReals Sets
   imageAlt: Ein Foto von oder ein Titelbild der Veranstaltung.
 en:
   datetime: '{location}{start}{end}'
   datetimeEnd: ' - {end}'
   datetimeLocation: '{location} ⋅ '
   details: Details
+  gigs: cReal's set | cReal's sets
   imageAlt: A photo of the event or the event's title picture.
 </i18n>
