@@ -12,9 +12,7 @@ import {
 } from '../../../app/utils/player-route'
 
 const toSitemapUrl = (loc: string): SitemapUrl => ({
-  // encodeURIComponent keeps "'", which the XML output escapes to "&apos;",
-  // and crawlers have requested that entity literally, getting a 404.
-  loc: loc.replaceAll("'", '%27'),
+  loc,
   _encoded: true,
   _i18nTransform: true,
 })
@@ -83,9 +81,10 @@ const fetchMixSitemapUrls = async (
       playlistPath,
     })
 
-    // Collections are left out: the sitemap module strips their trailing
-    // slash, so every entry would be a redirect. They are linked from /mixes.
-    playlistPathQueue.push(...collectionPaths)
+    for (const collectionPath of collectionPaths) {
+      urls.push(toSitemapUrl(getCollectionPath(collectionPath)))
+      playlistPathQueue.push(collectionPath)
+    }
 
     for (const trackName of trackNames) {
       urls.push(toSitemapUrl(getTrackPath(playlistPath, trackName)))

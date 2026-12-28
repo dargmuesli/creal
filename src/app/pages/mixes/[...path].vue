@@ -234,15 +234,6 @@ useCrealHeadDefault({
   description: t('description'),
   title: titleHead,
 })
-// The default canonical drops the trailing slash, which on a collection
-// points at a redirect.
-const siteConfig = useSiteConfig()
-useHead({
-  link: () =>
-    routePathParts.value.length && route.path.endsWith('/')
-      ? [{ rel: 'canonical', href: `${siteConfig.url}${route.path}` }]
-      : [],
-})
 </script>
 
 <i18n lang="yaml">
