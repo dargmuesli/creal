@@ -6,11 +6,11 @@ What should change is in [proposal.md](proposal.md).
 
 ## Who cReal is
 
-- DJ and event organizer, "occasionally rapping double times".
+- A DJ. The current introduction, "DJ and event organizer, occasionally rapping double times", describes a character, not a range of services.
 - Performs at hacker events, clubs, conferences, company parties, a pride parade and graduation balls.
 - The site lists 23 sets since 2018: 8 in Kassel, 6 in Karlsruhe, 3 in Hamburg, and one each in Baunatal, Berlin, Cologne, Frankfurt, Mildenberg and Potsdam.
 - Published mixes cover trap, house, future house, acid techno, drum and bass and 90s.
-- Offers DJ workshops, which only one FAQ answer mentions.
+- One FAQ answer mentions DJ workshops.
 
 ## Fixed brand elements
 
@@ -102,7 +102,15 @@ English lives at the root and German under `/de`.
   - "Trap Nation Mix": 30 monthly mixes from January 2018 to June 2020, plus 2 yearly ones. All have a metadata file, which can hold length, creation date, description, Mixcloud link and a tracklist with start times.
 - 3 testimonials with photos: one organizer of a graduation ball, two private hosts.
 - 17 FAQ entries.
-- Photos: a tall color photo of cReal from behind at the decks (4000 × 6000), and a small black-and-white portrait with a raised hand (400 × 600).
+- Photos of cReal at work, mostly attached to events in Strapi:
+  - INFORMATIK 2025 conference, view over the decks onto the crowd (1080 × 1080).
+  - Pride in Hamburg 2025, at a decorated float on a street full of confetti (720 × 1031).
+  - GPN23, portrait at the decks in magenta light (1000 × 1000).
+  - GPN21, the booth between two light tubes with the crowd in front (1280 × 1280).
+  - Goethe Entrepreneurship Conference 2023, playing with a raised arm among dancers (1316 × 1316).
+  - GMF Berlin 2018, hands on the decks in red light (1940 × 2601).
+  - Posters naming cReal: Groove 'n Bounce 2026, KinkZ 2023, Clubbing-Rundgang 2018.
+- General photos: a tall color photo of cReal from behind at the decks (4000 × 6000), and a small black-and-white portrait with a raised hand (400 × 600).
 - Everything exists in German and English, except mix names.
 
 ## Where content comes from
