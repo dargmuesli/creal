@@ -86,6 +86,19 @@ const { download, isCurrent, play, seek, share, toggle } = usePlayer()
 const { mixes, mixesError, mixesRefresh } = await useCatalog()
 
 const path = [route.params.path].flat().filter(Boolean).join('/')
+
+const [collection = '', fileName = ''] = path.split('/')
+const newName = RENAMED_MIXES[fileName]
+
+if (newName)
+  await navigateTo(
+    localePath({
+      path: getTrackPath(collection, newName),
+      query: route.query,
+    }),
+    { redirectCode: 301 },
+  )
+
 const mix = computed(() =>
   mixes.value.find(
     ({ collection, fileName }) => `${collection}/${fileName}` === path,

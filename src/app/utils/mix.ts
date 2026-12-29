@@ -5,6 +5,11 @@ export const OWN_COLLECTION = 'Muesli Mix'
 /** The set that the home page presents. */
 export const FEATURED_MIX = '2025-06-21 - cReal - House to Acid Techno Mix'
 
+/** Former file names with their current ones, as links to the old ones are around. */
+export const RENAMED_MIXES: Record<string, string> = {
+  '2017-02-05 - cReal - Muesli-Mix #1': '2017-02-05 - cReal - Trap Nation Mix',
+}
+
 export type MixItem = Mix & {
   date?: string
   event?: EventItem

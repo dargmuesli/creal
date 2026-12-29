@@ -18,6 +18,10 @@ vioTest.describe('redirects', () => {
     ['/faq', '/'],
     ['/de/testimonials', '/de'],
     ['/suggestions', '/'],
+    [
+      '/mixes/Muesli%20Mix/2017-02-05%20-%20cReal%20-%20Muesli-Mix%20%231',
+      '/mixes/Muesli%20Mix/2017-02-05%20-%20cReal%20-%20Trap%20Nation%20Mix',
+    ],
   ] as const) {
     vioTest(`leads from ${from} to ${to}`, async ({ request }) => {
       const response = await request.get(from, { maxRedirects: 0 })
