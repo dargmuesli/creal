@@ -4,11 +4,11 @@
       <div class="lg:pr-[clamp(0px,5vw,4.5rem)]">
         <h2 class="title-2">{{ t('title') }}</h2>
         <p class="lead mt-6">{{ t('lead') }}</p>
-        <ul class="border-line-light my-10 border-t">
+        <ul class="my-5.5">
           <li
             v-for="kind in kinds"
             :key="kind.occasion"
-            class="border-line-light border-b"
+            class="border-line-light not-last:border-b"
           >
             <NuxtLink
               class="group block pt-4.5 pb-4"

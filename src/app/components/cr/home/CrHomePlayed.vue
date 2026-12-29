@@ -32,5 +32,5 @@ de:
   title: Bekannt aus
 en:
   all: All events
-  title: Played in
+  title: As seen in
 </i18n>
