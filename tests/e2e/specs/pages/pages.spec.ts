@@ -7,8 +7,10 @@ import { PAGE_READY } from '@dargmuesli/nuxt-vio-testing/e2e/utils/constants'
 import { expect } from '@playwright/test'
 
 for (const path of ['/contact', '/events', '/mixes', '/rider']) {
-  testA11y(path)
-  testPageLoad(path)
+  vioTest.describe(path, () => {
+    testA11y(path)
+    testPageLoad(path)
+  })
 }
 
 vioTest.describe('redirects', () => {

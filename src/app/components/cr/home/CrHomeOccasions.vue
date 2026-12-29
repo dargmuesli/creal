@@ -1,7 +1,7 @@
 <template>
   <section class="surface-paper py-16 md:py-30">
-    <div class="site-width grid gap-8 md:grid-cols-2 md:gap-6">
-      <div class="md:pr-[clamp(0px,5vw,4.5rem)]">
+    <div class="site-width grid gap-8 md:gap-12 lg:grid-cols-2 lg:gap-6">
+      <div class="lg:pr-[clamp(0px,5vw,4.5rem)]">
         <h2 class="title-2">{{ t('title') }}</h2>
         <p class="lead mt-6">{{ t('lead') }}</p>
         <ul class="border-line-light my-10 border-t">
@@ -41,9 +41,7 @@
         >
           <span
             class="relative block overflow-hidden"
-            :class="
-              index ? 'h-42.25 md:h-60 lg:h-77.5' : 'h-100 md:h-auto md:flex-1'
-            "
+            :class="index ? 'h-42.25 md:h-77.5' : 'h-100 md:h-auto md:flex-1'"
           >
             <img
               :alt="photo.alt"
