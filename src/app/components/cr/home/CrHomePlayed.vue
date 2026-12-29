@@ -29,8 +29,8 @@ const { t } = useI18n()
 <i18n lang="yaml">
 de:
   all: Alle Events
-  title: Gespielt bei
+  title: Bekannt aus
 en:
   all: All events
-  title: Played at
+  title: Played in
 </i18n>
