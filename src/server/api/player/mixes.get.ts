@@ -18,7 +18,8 @@ export default defineCachedHandler(
       ? await useProxy(event as RequestEvent)(getMixes)
       : await getMixes()
   },
-  { maxAge: 60 * 10, swr: true },
+  // One key, as requests from the server's own rendering would otherwise keep a second list that can differ.
+  { getKey: () => 'mixes', maxAge: 60 * 10, swr: true },
 )
 
 const fetchMixes = async (event: RequestEvent): Promise<Mix[]> => {
