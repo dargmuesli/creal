@@ -110,7 +110,7 @@ const sets = computed(() =>
 
     return {
       gig,
-      label: `${day}, ${end ? t('timeRange', { end, start }) : start}`,
+      label: `${day}, ${end ? t('timeRange', { end, start }) : t('timeStart', { start })}`,
     }
   }),
 )
@@ -132,13 +132,15 @@ const listen = (mix: MixItem) =>
 
 <i18n lang="yaml">
 de:
-  listen: Diese Nacht hören
+  listen: Die Nacht nachhören
   sets: '{count} Sets'
   timeRange: '{start} bis {end} Uhr'
-  website: Website des Events
+  timeStart: '{start} Uhr'
+  website: Website zum Event
 en:
   listen: Listen to this night
   sets: '{count} sets'
   timeRange: '{start} to {end}'
+  timeStart: '{start}'
   website: Event website
 </i18n>

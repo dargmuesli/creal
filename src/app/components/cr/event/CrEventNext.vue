@@ -38,7 +38,7 @@ const details = computed(() => {
   return [
     event.value.title,
     gig.value.date,
-    end ? t('timeRange', { end, start }) : start,
+    end ? t('timeRange', { end, start }) : t('timeStart', { start }),
   ]
     .filter(Boolean)
     .join(', ')
@@ -90,9 +90,11 @@ de:
   live: Jetzt live
   nextDate: Nächster Termin
   timeRange: '{start} bis {end} Uhr'
+  timeStart: '{start} Uhr'
 en:
   addToCalendar: Add to calendar
   live: Live now
   nextDate: Next date
   timeRange: '{start} to {end}'
+  timeStart: '{start}'
 </i18n>

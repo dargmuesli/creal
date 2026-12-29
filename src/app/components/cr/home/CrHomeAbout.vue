@@ -24,10 +24,10 @@ const { t } = useI18n()
 <i18n lang="yaml">
 de:
   imageAlt: cReal mit Cap und Brille an den Decks in Karlsruhe
-  lead: DJ und Eventveranstalter, gelegentlich mit Doubletime-Rap. Am meisten zu Hause in Acid Techno, Bounce und House.
+  lead: DJ und Veranstalter, gelegentlich mit Doubletime-Rap. Vor allem in Acid Techno, Bounce und House zu Hause.
   title: Über cReal
 en:
   imageAlt: cReal in a cap and glasses at the decks in Karlsruhe
-  lead: DJ and event organizer, occasionally rapping double times. Most at home in acid techno, bounce and house.
+  lead: DJ and event organizer, occasionally rapping double-time. Most at home in acid techno, bounce and house.
   title: About
 </i18n>

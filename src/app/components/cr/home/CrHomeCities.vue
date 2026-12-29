@@ -76,7 +76,7 @@ de:
   karlsruhe: Karlsruhe
   kassel: Kassel
   potsdam: Potsdam
-  title: Gespielte Städte
+  title: Hier hat cReal gespielt
 en:
   berlin: Berlin
   cologne: Cologne

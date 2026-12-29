@@ -38,7 +38,7 @@ useSchemaOrg([
 
 <i18n lang="yaml">
 de:
-  description: DJ cReal, vom Underground-Club bis zur Hochzeit. Für Clubs, Festivals, private Feiern und Firmenevents.
+  description: DJ cReal, vom Undergroundclub bis zur Hochzeit. Für Clubs, Festivals, private Feiern und Firmenevents.
 en:
   description: DJ cReal, from underground clubs to weddings. Playing clubs, festivals, private parties and company events.
 </i18n>

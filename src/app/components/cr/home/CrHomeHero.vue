@@ -119,7 +119,9 @@ const announcement = computed(() => {
     timeZone: 'Europe/Berlin',
   }).format(gig.value.start)
 
-  return [date, gig.value.time.start, place].join(', ')
+  return [date, t('timeStart', { start: gig.value.time.start }), place].join(
+    ', ',
+  )
 })
 
 // featured mix
@@ -155,13 +157,14 @@ const listen = async () => {
 de:
   book: cReal buchen
   caption: Frankfurt, Goethe-Universität, Juni 2023
-  imageAlt: cReal hinter den Decks mit einem erhobenen Arm
-  listen: Anhören
+  imageAlt: cReal mit erhobenem Arm hinter den Decks
+  listen: Reinhören
   liveNow: 'Jetzt live: {place}'
   name: cReal
-  tagline: DJ, vom Underground-Club bis zur Hochzeit
+  tagline: DJ, vom Undergroundclub bis zur Hochzeit
+  timeStart: '{start} Uhr'
   zoomPause: Hintergrundanimation anhalten
-  zoomPlay: Hintergrundanimation abspielen
+  zoomPlay: Hintergrundanimation starten
 en:
   book: Book cReal
   caption: Frankfurt, Goethe University, June 2023
@@ -170,6 +173,7 @@ en:
   liveNow: 'Live now: {place}'
   name: cReal
   tagline: DJ, from underground clubs to weddings
+  timeStart: '{start}'
   zoomPause: Pause background animation
   zoomPlay: Play background animation
 </i18n>

@@ -106,13 +106,13 @@ const photos = computed(() => [
 <i18n lang="yaml">
 de:
   ball: Abiball
-  ballAlt: Decks neben einem Klavier und Ballonbuchstaben
+  ballAlt: Decks neben einem Klavier und Buchstabenballons
   ballWhere: Baunatal, Juni 2024
   club: Clubs und Bars
   clubExamples: Clubnächte, Barabende
   company: Firmen und Messen
   companyExamples: Firmenfeiern, Konferenzen, Messestände
-  lead: Sag mir, was deine Gäste lieben. Ich bereite mich darauf vor, auch mit Musik, die ich noch nie gespielt habe.
+  lead: Sag mir, worauf deine Gäste stehen. Darauf stelle ich mich ein, auch mit Musik, die ich noch nie aufgelegt habe.
   party: Firmenfeier
   partyAlt: Decks vor einem offenen Feuer bei Nacht
   partyWhere: Kassel, August 2025

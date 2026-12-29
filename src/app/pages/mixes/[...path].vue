@@ -240,14 +240,14 @@ de:
   fromTime: Ab {time}
   length: Länge
   mix: Mix
-  mixesFailed: Die Mixe wurden nicht geladen.
+  mixesFailed: Die Mixe konnten nicht geladen werden.
   note: Hinweis
   recordedAt: Aufgenommen in
   share: Teilen
   shareTitle: Diesen Mix teilen
   sound: Sound
   tracklist: Tracklist
-  tracklistHint: Tippe auf einen Song, um dorthin zu springen.
+  tracklistHint: Tippe auf einen Track, um dorthin zu springen.
   video: Video
   visuals: Visuals
 en:

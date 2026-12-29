@@ -388,13 +388,13 @@ de:
   date: Datum
   dateOpen: Steht noch nicht fest
   email: E-Mail-Adresse
-  errorCaptcha: Bitte schließe das Captcha ab.
-  errorCaptchaLoad: Das Captcha hat nicht geladen. Bitte lade die Seite neu.
+  errorCaptcha: Bitte löse das Captcha.
+  errorCaptchaLoad: Das Captcha konnte nicht geladen werden. Bitte lade die Seite neu.
   errorEmail: Gib deine E-Mail-Adresse ein.
   errorEmailIncomplete: Diese E-Mail-Adresse ist nicht vollständig.
   errorMessage: Schreib eine kurze Nachricht.
   errorName: Gib deinen Namen ein.
-  failedText: Nichts von dem, was du geschrieben hast, ist verloren. Bitte versuch es noch einmal.
+  failedText: Dein Text ist noch da. Bitte versuch es noch einmal.
   failedTitle: Deine Anfrage wurde nicht gesendet.
   lineDate: 'Datum: {value}'
   lineOccasion: 'Anlass: {value}'
@@ -412,7 +412,7 @@ de:
   place: Ort
   send: Anfrage senden
   sending: Wird gesendet
-  sentText: Deine Anfrage ist gesendet. Ich melde mich in Kürze unter {email}.
+  sentText: Deine Anfrage ist raus. Ich melde mich in Kürze per E-Mail an {email}.
   sentTitle: Danke
 en:
   captcha: Captcha

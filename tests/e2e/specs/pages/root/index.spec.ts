@@ -20,7 +20,7 @@ testVisualRegression(PAGE_PATH)
 
 vioTest.describe('internationalization', () => {
   const textEnglish = 'DJ, from underground clubs to weddings'
-  const textGerman = 'DJ, vom Underground-Club bis zur Hochzeit'
+  const textGerman = 'DJ, vom Undergroundclub bis zur Hochzeit'
 
   vioTest('displays English translations', async ({ defaultPage }) => {
     await defaultPage.goto('/')

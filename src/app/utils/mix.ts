@@ -94,7 +94,7 @@ export const formatDuration = (seconds: number) => {
 }
 
 export const formatMegabytes = (bytes: number) =>
-  `${Math.round(bytes / 1e6)} MB`
+  `${Math.round(bytes / 1e6)}\u00A0MB`
 
 /** Index of the song that runs at the given time, or -1 before the first one. */
 export const getSongIndex = (

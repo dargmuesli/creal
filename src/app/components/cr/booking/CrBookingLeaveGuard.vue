@@ -63,7 +63,7 @@ useEventListener('beforeunload', (event: BeforeUnloadEvent) => {
 de:
   leave: Seite verlassen
   stay: Weiterschreiben
-  text: Deine Nachricht ist noch nicht gesendet.
+  text: Du hast deine Nachricht noch nicht abgeschickt.
   title: Seite verlassen?
 en:
   leave: Leave the page

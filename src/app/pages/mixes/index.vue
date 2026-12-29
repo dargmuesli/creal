@@ -134,7 +134,7 @@ de:
   fullYear: Ganzes Jahr
   loading: Mixe werden geladen
   mixes: Mixe
-  mixesFailed: Die Mixe wurden nicht geladen.
+  mixesFailed: Die Mixe konnten nicht geladen werden.
 en:
   archive: Trap Nation archive
   archiveCounts: '{monthly} monthly and {yearly} yearly mixes, {first} to {last}.'

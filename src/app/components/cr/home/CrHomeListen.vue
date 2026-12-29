@@ -114,7 +114,7 @@ de:
   failed: Die Mixe konnten nicht geladen werden.
   flashing: Enthält Lichtblitze.
   pauseAudio: Audio pausieren
-  title: Anhören
+  title: Reinhören
 en:
   all: All mixes
   audioOnly: Audio only

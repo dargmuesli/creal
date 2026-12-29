@@ -131,9 +131,9 @@ onMounted(() => (collapseButton.value?.$el as HTMLElement | undefined)?.focus())
 
 <i18n lang="yaml">
 de:
-  audio: Nur Ton
+  audio: Nur Audio
   closePlayer: Player schließen
-  failed: Dieser Mix wurde nicht geladen.
+  failed: Dieser Mix konnte nicht geladen werden.
   minimize: Player verkleinern
   mode: Wiedergabe
   nowPlaying: Jetzt läuft

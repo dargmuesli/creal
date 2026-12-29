@@ -105,7 +105,7 @@ useCrealHeadDefault({ description: t('description'), title: t('title') })
 de:
   audioMaster: Anschluss an die Anlage über 2× XLR (symmetrisch, bevorzugt) oder 2× Cinch (unsymmetrisch).
   audioMonitor: 'Idealerweise ein oder zwei Monitorboxen (2× 6,35-mm-Klinke, symmetrisch).'
-  boothPower: "Eine geerdete 230-V-Steckdose für Sets länger als 2\u00A0Stunden. Beim Streaming eine zweite zum Laden des Hotspots."
+  boothPower: "Eine geerdete 230-V-Steckdose bei Sets über 2\u00A0Stunden. Beim Streaming eine zweite zum Laden des Hotspots."
   boothTable: "Ein stabiler, ebener Tisch in Stehhöhe mit mindestens 50\u00A0×\u00A035\u00A0cm Fläche."
   boothWeather: Draußen eine Überdachung für das DJ-Pult.
   bring: Das bringe ich mit
@@ -116,13 +116,13 @@ de:
   bringMedia: Musik auf USB-Sticks
   bringMicrophone: Mikrofon, auf Wunsch
   ctaButton: Melde dich
-  ctaText: Melde dich jetzt, dann finden wir eine Lösung.
+  ctaText: Melde dich, dann finden wir eine Lösung.
   ctaTitle: Fehlt etwas?
   description: 'Technischer Rider für die Buchung von DJ cReal: was ich mitbringe, vom Controller Denon DJ Prime GO+ bis zum Hotspot, und was die Location für Ton, Strom und das DJ-Pult stellt.'
   info: Gut zu wissen
   infoBattery: "Der Controller braucht höchstens 30\u00A0W und läuft ohne Stromanschluss mindestens 2\u00A0Stunden per Akku."
   infoMicrophone: Ein Mikrofon der Location geht auch, anschließbar über XLR oder 6,35-mm-Klinke.
-  infoSoundcheck: Idealerweise gibt es vor der Veranstaltung einen Soundcheck.
+  infoSoundcheck: Idealerweise gibt es vor dem Event einen Soundcheck.
   infoStreaming: Musikstreaming ist auf Wunsch möglich, über das WLAN der Location oder bei gutem Mobilfunkempfang über meinen Hotspot.
   print: Auf einer Seite drucken
   title: Technischer Rider
