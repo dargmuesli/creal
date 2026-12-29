@@ -67,9 +67,10 @@ The navigation shows Mixes, Events and Booking, with Booking standing out.
    If an event is running or announced, it appears here.
 2. **Cities**: a strip or a poster of names, large, without explanations.
    Hamburg, Berlin, Cologne, Frankfurt, Karlsruhe, Potsdam, Kassel.
-   Well-known quarters add color where they exist, such as Reeperbahn in Hamburg and Friedrichshain in Berlin.
 3. **Listen**: one featured mix or video, large. It plays right there.
-4. **Played at**: five to seven highlights in tour poster style, led by city and quarter instead of event name, then a link to all events.
+4. **Played at**: five to seven highlights in tour poster style, led by the city instead of the event name, then a link to all events.
+   The venue and the date stand below the city, such as "Süss. War Gestern" in Berlin and "KinkZ" in Cologne.
+   Each city appears only once.
    Upcoming dates come first when there are any. Otherwise the section consists of highlights only, without a notice that nothing is planned.
 5. **Photos and footage**: a few large ones of the booth, the crowd and cReal.
 6. **Your event**: one calm section that shows the full range in four groups:
@@ -80,10 +81,11 @@ The navigation shows Mixes, Events and Booking, with Booking standing out.
 
    Each group opens the booking form with that occasion selected.
    The text promises preparation for what the guests love, including music cReal has not played before.
-   The quote from the graduation ball belongs here, as it praises exactly that: taking wishes and reading the mood.
-7. **About**: three or four short paragraphs. Organizing events and rapping double times appear here as traits, not as services.
+7. **What hosts say**: the three quotes side by side, each with a large portrait, in this order: Annika, Daniel, Alex.
+   The quote from the graduation ball comes first, as it praises taking wishes and reading the mood.
+8. **About**: three or four short paragraphs. Organizing events and rapping double times appear here as traits, not as services.
    The favorite sounds belong here too, named as taste: acid techno, bounce and house.
-8. **Booking**: the call to action, repeated.
+9. **Booking**: the call to action, repeated.
 
 ### Mixes
 
@@ -105,7 +107,7 @@ The navigation shows Mixes, Events and Booking, with Booking standing out.
 ### Events
 
 - Highlights first, with photo and a sentence. Then all events by year, compact.
-- City and quarter lead, the event name is secondary and may be missing: a night can be listed as "Berlin, private event".
+- City and venue lead, with the quarter in place of a venue that stays unnamed, such as Reeperbahn. The event name is secondary and may be missing: a night can be listed as "Berlin, private event".
 - Events can be filtered by city.
 - A festival with several sets is one event, with its sets inside.
 - An event links to its recording: "Listen to this night".
@@ -190,10 +192,10 @@ The navigation shows Mixes, Events and Booking, with Booking standing out.
 
 - The stage photo, at least 2400 px wide in landscape, plus a crop for phones.
 - Raw footage for the loop.
-- The choice of highlights, with their quarters where these are well known.
+- The choice of highlights, one per city, with their venues.
 - The artist story.
 - For the six own mixes: length, sound, cover, and a tracklist where known.
-- In Strapi: separate fields for city and quarter, a highlight mark and a mix link per event, an optional event name, and repeated festival entries turned into gigs.
+- In Strapi: separate fields for city and venue, a highlight mark and a mix link per event, an optional event name, and repeated festival entries turned into gigs.
 - Permission of the photographers and of people who are recognizable.
 
 ## Later: only if there is demand
