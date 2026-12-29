@@ -2,10 +2,11 @@
   <CrPlayerStage :is-active="isShown" stage="page">
     <template v-if="!isShown">
       <img
-        :alt="t('imageAlt')"
+        v-if="mix.image"
+        :alt="mix.fileName === FEATURED_MIX ? t('imageAlt') : ''"
         class="photo"
         height="900"
-        src="/assets/static/images/home/set.webp"
+        :src="mix.image"
         width="1600"
       />
       <button

@@ -48,9 +48,11 @@ const fetchMixes = async (event: RequestEvent): Promise<Mix[]> => {
           fileSize,
           hasTracklist: !!meta?.tracklist?.length,
           sound: meta?.sound,
+          videoBy: meta?.videoBy,
           videos: [1080, 720]
             .map((height) => ({ height, key: `${base}.${height}p.mp4` }))
             .filter(({ key }) => sizes.has(key)),
+          visualsBy: meta?.visualsBy,
         }
       }),
   )

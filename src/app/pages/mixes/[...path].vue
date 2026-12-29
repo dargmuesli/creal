@@ -11,7 +11,7 @@
       <h1 class="title-1 mt-3 mb-10">{{ mix.title }}</h1>
       <div class="grid items-start gap-10 lg:grid-cols-[7fr_5fr] lg:gap-15">
         <div class="min-w-0">
-          <div v-if="isFeatured" class="max-md:-mx-5">
+          <div v-if="hasVideo" class="max-md:-mx-5">
             <CrMixVideo :mix="mix" :queue="queue" />
           </div>
           <CrPlayerCover v-else class="aspect-video" :mix="mix" />
@@ -118,7 +118,7 @@ const retry = async () => {
   await tracklistRefresh()
 }
 
-const isFeatured = computed(() => mix.value?.fileName === FEATURED_MIX)
+const hasVideo = computed(() => !!mix.value?.videos.length)
 const queue = computed(() =>
   mixes.value.filter(({ collection }) => collection === mix.value?.collection),
 )
@@ -139,7 +139,7 @@ const togglePlayback = () => {
   if (!mix.value) return
 
   toggle(mix.value, {
-    ...(!isCurrent(mix.value) && isFeatured.value ? { mode: 'video' } : {}),
+    ...(!isCurrent(mix.value) && hasVideo.value ? { mode: 'video' } : {}),
     queue: queue.value,
   })
 }
@@ -171,7 +171,7 @@ const shareFrom = async (time?: number) => {
 // facts
 const place = computed(() => mix.value?.event && getEventPlace(mix.value.event))
 const facts = computed(() => {
-  const { date, duration, event, sound } = mix.value ?? {}
+  const { date, duration, event, sound, videoBy, visualsBy } = mix.value ?? {}
 
   return [
     { label: t('sound'), value: sound },
@@ -182,6 +182,9 @@ const facts = computed(() => {
       to: event && localePath({ hash: `#${event.id}`, path: '/events' }),
       value: place.value,
     },
+    { label: t('visuals'), value: visualsBy },
+    { label: t('video'), value: videoBy },
+    { label: t('note'), value: hasVideo.value && t('flashing') },
   ].filter(({ value }) => value)
 })
 
@@ -219,30 +222,38 @@ de:
   allMixes: Alle Mixe
   date: Datum
   download: Herunterladen, {size}
+  flashing: Das Video enthält Lichtblitze.
   fromStart: Von Anfang an
   fromTime: Ab {time}
   length: Länge
   mix: Mix
   mixesFailed: Die Mixe wurden nicht geladen.
+  note: Hinweis
   recordedAt: Aufgenommen in
   share: Teilen
   shareTitle: Diesen Mix teilen
   sound: Sound
   tracklist: Tracklist
   tracklistHint: Tippe auf einen Song, um dorthin zu springen.
+  video: Video
+  visuals: Visuals
 en:
   allMixes: All mixes
   date: Date
   download: Download, {size}
+  flashing: The video contains flashing lights.
   fromStart: From the start
   fromTime: From {time}
   length: Length
   mix: Mix
   mixesFailed: The mixes didn’t load.
+  note: Note
   recordedAt: Recorded at
   share: Share
   shareTitle: Share this mix
   sound: Sound
   tracklist: Tracklist
   tracklistHint: Tap a song to jump to it.
+  video: Video
+  visuals: Visuals
 </i18n>

@@ -9,6 +9,10 @@ export interface MixMeta {
   audioLength?: number
   sound?: string
   tracklist?: TrackListItem[]
+  /** Who filmed the set. */
+  videoBy?: string
+  /** Who made the visuals. */
+  visualsBy?: string
 }
 
 export interface MixVideo {
@@ -24,7 +28,11 @@ export interface Mix {
   fileSize: number
   hasTracklist: boolean
   sound?: string
+  /** Who filmed the set. */
+  videoBy?: string
   videos: MixVideo[]
+  /** Who made the visuals. */
+  visualsBy?: string
 }
 
 export type PlayerMode = 'audio' | 'video'
