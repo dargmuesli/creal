@@ -39,6 +39,9 @@
 @layer base {
   html {
     @apply scheme-dark;
+
+    /* keeps what gets the focus clear of the header and the player */
+    scroll-padding-block: 6rem;
   }
 
   body {

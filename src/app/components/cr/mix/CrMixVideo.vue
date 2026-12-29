@@ -10,7 +10,7 @@
       />
       <button
         :aria-label="label"
-        class="absolute top-1/2 left-1/2 flex aspect-square w-15 -translate-1/2 items-center justify-center rounded-full bg-creal text-ink hover:bg-creal-bright md:w-[9.2%]"
+        class="bg-creal text-ink hover:bg-creal-bright absolute top-1/2 left-1/2 flex aspect-square w-15 -translate-1/2 items-center justify-center rounded-full md:w-[9.2%]"
         type="button"
         @click="toggle(mix, { mode: 'video', queue })"
       >

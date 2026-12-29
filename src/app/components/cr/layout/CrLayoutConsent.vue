@@ -8,7 +8,7 @@
     data-testid="consent"
   >
     <div
-      class="site-width flex items-center justify-between gap-3 max-lg:flex-col max-lg:items-stretch lg:gap-6"
+      class="site-width flex items-center justify-between gap-3 max-md:flex-col max-md:items-stretch md:gap-6"
     >
       <template v-if="isSettingsOpen">
         <div>
@@ -32,7 +32,7 @@
       </template>
       <template v-else>
         <p class="max-md:text-[15px]">{{ t('question') }}</p>
-        <div class="grid grid-cols-2 gap-3 md:flex">
+        <div class="grid shrink-0 grid-cols-2 gap-3 md:flex">
           <CrButton size="small" @click="save(false)">
             {{ t('decline') }}
           </CrButton>

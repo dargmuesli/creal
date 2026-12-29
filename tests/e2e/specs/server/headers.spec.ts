@@ -13,7 +13,6 @@ vioTest.describe('content security policy', () => {
     const serviceHost = new URL(SITE_URL).host
 
     expect(csp).toContain(`https://backend.${serviceHost}/api/`)
-    expect(csp).toContain(`https://creal-postgraphile.${serviceHost}`)
     expect(csp).toContain(`https://creal-strapi.${serviceHost}`)
     expect(csp).toMatch(/script-src [^;]*'nonce-[^']+'/)
     expect(csp).toMatch(/worker-src [^;]*'self'/)

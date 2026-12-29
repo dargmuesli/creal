@@ -30,7 +30,7 @@
               v-for="{ label, mode } in modes"
               :key="mode"
               :aria-pressed="store.mode === mode"
-              class="h-12 text-center font-semibold"
+              class="h-12 text-center font-semibold focus-visible:-outline-offset-4"
               :class="{ 'surface-paper': store.mode === mode }"
               type="button"
               @click="switchMode(mode)"

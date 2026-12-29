@@ -3,7 +3,7 @@
     <li v-for="(song, index) in tracklist" :key="index">
       <button
         :aria-current="index === currentIndex ? 'true' : undefined"
-        class="border-line grid w-full grid-cols-[4.5rem_1fr] items-baseline gap-4 border-t px-4 py-3 text-left"
+        class="border-line grid w-full grid-cols-[4.5rem_1fr] items-baseline gap-4 border-t px-4 py-3 text-left focus-visible:-outline-offset-3"
         :class="index === currentIndex ? 'surface-paper' : 'hover:bg-raised'"
         type="button"
         @click="emit('jump', song.startSeconds)"

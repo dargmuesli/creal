@@ -28,13 +28,14 @@
       />
     </div>
     <CrPlayerFull v-if="store.isExpanded && store.mix" />
-    <CrPlayerDock v-else-if="store.mix" />
+    <CrPlayerDock v-else-if="store.mix" ref="dock" :inert="isMenuOpen" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { useEventListener, useResizeObserver } from '@vueuse/core'
 
+const isMenuOpen = useMenu()
 const store = usePlayerStore()
 const { pause, restore, seek, step, toggle } = usePlayer()
 const { mixes } = await useCatalog()
@@ -141,6 +142,19 @@ onMounted(() => {
   useResizeObserver(document.body, updateStageRect)
 })
 useEventListener('resize', updateStageRect)
+
+// The expanded player was opened from the dock, so the focus goes back there.
+const dock = useTemplateRef('dock')
+watch(
+  () => store.isExpanded,
+  (isExpanded) => {
+    if (!isExpanded)
+      (dock.value?.$el as HTMLElement | undefined)
+        ?.querySelector('button')
+        ?.focus({ preventScroll: true })
+  },
+  { flush: 'post' },
+)
 
 // restoring
 onMounted(() => {

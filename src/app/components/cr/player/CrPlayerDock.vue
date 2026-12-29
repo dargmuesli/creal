@@ -14,14 +14,14 @@
     </div>
     <div
       v-if="store.mix"
-      class="md:site-width mr-1 ml-3 grid h-18 grid-cols-[minmax(0,1fr)_auto] items-center gap-1 md:h-24 md:gap-7 lg:grid-cols-[minmax(0,22rem)_auto_minmax(0,1fr)_auto]"
+      class="md:site-width mr-1 ml-3 grid h-18 grid-cols-[minmax(0,1fr)_auto] items-center gap-1 md:h-24 md:grid-cols-[minmax(0,1fr)_auto_auto] md:gap-7 lg:grid-cols-[minmax(0,22rem)_auto_minmax(0,1fr)_auto]"
     >
       <button
-        :aria-label="t('open')"
         class="flex min-w-0 items-center gap-3 text-left md:gap-4"
         type="button"
         @click="store.isExpanded = true"
       >
+        <span class="sr-only">{{ t('open') }}</span>
         <CrPlayerStage
           v-if="store.mode === 'video'"
           class="w-16 shrink-0 md:w-28"
@@ -31,7 +31,7 @@
         </CrPlayerStage>
         <CrPlayerCover
           v-else
-          class="size-11 shrink-0 md:size-16"
+          class="bg-ink! size-11 shrink-0 md:size-16 [&>svg]:h-9"
           :mix="store.mix"
         />
         <span class="min-w-0">
@@ -46,20 +46,22 @@
       </button>
       <div class="flex items-center gap-1">
         <CrIconButton
-          class="max-lg:hidden"
+          class="max-md:hidden"
           icon="previous"
           :label="t('previous')"
           @click="step(-1)"
         />
-        <CrPlayerToggle class="max-md:size-12" />
+        <CrPlayerToggle
+          class="max-md:text-creal max-md:size-12 max-md:bg-transparent max-md:hover:bg-transparent max-md:[&>svg]:size-6"
+        />
         <CrIconButton
-          class="max-lg:hidden"
+          class="max-md:hidden"
           icon="next"
           :label="t('next')"
           @click="step(1)"
         />
         <CrIconButton
-          class="lg:hidden"
+          class="md:hidden"
           icon="close"
           :label="t('closePlayer')"
           @click="close"
@@ -70,7 +72,7 @@
         <CrPlayerSeek />
         <span class="small">{{ formatDuration(store.duration) }}</span>
       </div>
-      <div class="flex max-lg:hidden">
+      <div class="flex max-md:hidden">
         <CrIconButton
           icon="list"
           :label="t('openList')"
@@ -100,9 +102,9 @@ const line = computed(() => {
 
 <i18n lang="yaml">
 de:
-  blocked: Tippe auf Abspielen, um bei {time} weiterzuhören
+  blocked: Ab {time} weiterhören
   closePlayer: Player schließen
-  failed: Nicht geladen. Tippe für einen neuen Versuch
+  failed: Nicht geladen. Nochmal tippen
   loading: Lädt
   open: Player öffnen
   openList: Tracklist und Warteschlange öffnen

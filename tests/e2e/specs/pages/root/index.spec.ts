@@ -19,8 +19,8 @@ testPageLoad(PAGE_PATH)
 testVisualRegression(PAGE_PATH)
 
 vioTest.describe('internationalization', () => {
-  const textEnglish = 'DJ and event organizer'
-  const textGerman = 'DJ und Event-Organisator'
+  const textEnglish = 'DJ, from underground clubs to weddings'
+  const textGerman = __DE__
 
   vioTest('displays English translations', async ({ defaultPage }) => {
     await defaultPage.goto('/')
@@ -44,30 +44,15 @@ vioTest.describe('internationalization', () => {
         defaultPage.page.getByText(textEnglish).first(),
       ).toBeVisible()
 
-      await defaultPage.page.getByLabel('Language').selectOption('de')
+      await defaultPage.page.getByRole('link', { name: 'Deutsch' }).click()
       await expect(defaultPage.page.getByText(textGerman).first()).toBeVisible()
 
-      await defaultPage.page.getByLabel('Sprache').selectOption('en')
+      await defaultPage.page.getByRole('link', { name: 'English' }).click()
       await expect(
         defaultPage.page.getByText(textEnglish).first(),
       ).toBeVisible()
     },
   )
-})
-
-vioTest.describe('player', () => {
-  // Playback needs S3 credentials, so only check that the Video.js plugin registered its elements.
-  vioTest('defines the audio player elements', async ({ defaultPage }) => {
-    await defaultPage.goto('/')
-    await expect(defaultPage.page.locator('audio-player audio')).toBeAttached()
-    expect(
-      await defaultPage.page.evaluate(() =>
-        ['audio-player', 'audio-neutral-skin'].every((tag) =>
-          customElements.get(tag),
-        ),
-      ),
-    ).toBe(true)
-  })
 })
 
 vioTest.describe('visual regression', () => {

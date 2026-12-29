@@ -31,9 +31,10 @@ export const toMixItem = (mix: Mix, locale: string): MixItem => {
     path: getTrackPath(mix.collection, mix.fileName),
   }
   const format = (date: string, options: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat(getDateLocale(locale), { ...options, timeZone: 'UTC' }).format(
-      toUtcDate(date),
-    )
+    new Intl.DateTimeFormat(getDateLocale(locale), {
+      ...options,
+      timeZone: 'UTC',
+    }).format(toUtcDate(date))
 
   const own = mix.fileName.match(/^(\d{4})(-\d{2}-\d{2}) - cReal - (.+)$/)
 

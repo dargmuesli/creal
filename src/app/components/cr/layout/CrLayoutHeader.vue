@@ -1,10 +1,11 @@
 <template>
   <header
-    class="sticky top-0 z-30 -mb-18 h-18 transition-colors md:-mb-22 md:h-22"
-    :class="{ 'bg-ink': isSolid || isMenuOpen }"
+    class="sticky top-0 -mb-18 h-18 transition-colors md:-mb-22 md:h-22"
+    :class="[isMenuOpen ? 'z-50' : 'z-30', { 'bg-ink': isSolid || isMenuOpen }]"
   >
     <div
-      class="md:site-width mr-2 ml-5 flex h-full items-center justify-between"
+      class="md:site-width ml-5 flex h-full items-center justify-between"
+      :class="isMenuOpen ? 'mr-5' : 'mr-2'"
     >
       <NuxtLink :aria-label="t('home')" :to="localePath({ path: '/' })">
         <CrLogo class="size-10 md:size-12" />
@@ -16,8 +17,8 @@
         <NuxtLink
           v-for="link in links"
           :key="link.path"
-          active-class="border-paper!"
-          class="hover:border-paper border-b-3 border-transparent py-3 font-semibold"
+          class="hover:border-paper border-b-3 py-3 font-semibold"
+          :class="isSection(link.path) ? 'border-paper' : 'border-transparent'"
           :to="localePath({ path: link.path })"
         >
           {{ link.label }}
@@ -93,8 +94,12 @@ const links = computed(() => [
   { label: t('events'), path: '/events' },
 ])
 
+// Pages below a section belong to it too, which the router only knows for nested routes.
+const isSection = (path: string) =>
+  `${route.path}/`.startsWith(`${localePath({ path })}/`)
+
 // menu
-const isMenuOpen = ref(false)
+const isMenuOpen = useMenu()
 watch(
   () => route.path,
   () => (isMenuOpen.value = false),
