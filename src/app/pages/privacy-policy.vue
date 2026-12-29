@@ -45,13 +45,12 @@
       // newsletter: {
       //   data: true,
       // },
-      // pluginsTools: {
-      //   youTube: true,
-      //   googleWebFonts: true,
-      //   fontAwesome: true,
-      //   googleMaps: true,
-      //   googleReCaptcha: true,
-      // },
+      pluginsTools: {
+        cloudflare: true,
+        cloudflareTurnstile: true,
+        googleAnalytics: true,
+        sentry: true,
+      },
     }"
   />
 </template>
