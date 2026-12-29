@@ -1,3 +1,9 @@
+## [7.4.5](https://github.com/dargmuesli/creal/compare/7.4.4...7.4.5) (2026-12-29)
+
+### Bug Fixes
+
+* **csp:** use the shared presets of vio ([#722](https://github.com/dargmuesli/creal/issues/722)) ([62d5a0a](https://github.com/dargmuesli/creal/commit/62d5a0a3a8118e5bd8c68c213d82bd7d46fe65de))
+
 ## [7.4.4](https://github.com/dargmuesli/creal/compare/7.4.3...7.4.4) (2026-12-29)
 
 ### Bug Fixes
