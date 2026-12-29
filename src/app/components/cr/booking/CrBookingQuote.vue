@@ -1,5 +1,5 @@
 <template>
-  <figure class="flex items-start gap-4 md:gap-6">
+  <div class="flex items-start gap-4 md:gap-6">
     <div class="aspect-4/5 w-28 shrink-0 md:w-50">
       <img
         :alt="t('imageAlt')"
@@ -10,7 +10,7 @@
         width="800"
       />
     </div>
-    <div>
+    <figure>
       <blockquote
         class="font-display text-[1.875rem] leading-[1.04] md:text-[2.5rem]"
       >
@@ -20,8 +20,8 @@
         <b>{{ NAME }}</b>
         <span class="text-mute block">{{ t('role') }}</span>
       </figcaption>
-    </div>
-  </figure>
+    </figure>
+  </div>
 </template>
 
 <script setup lang="ts">

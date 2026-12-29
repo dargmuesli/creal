@@ -48,6 +48,7 @@
           id="booking-place"
           v-model="place"
           :class="[INPUT, BORDER, 'h-14']"
+          type="text"
         />
       </div>
     </div>
@@ -91,6 +92,7 @@
           autocomplete="name"
           :class="[INPUT, errors.name ? BORDER_ERROR : BORDER, 'h-14']"
           required
+          type="text"
         />
         <span
           v-if="errors.name"

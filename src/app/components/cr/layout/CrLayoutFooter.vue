@@ -25,7 +25,10 @@
           :key="other.code"
           :hreflang="other.code"
           :lang="other.code"
-          :to="switchLocalePath(other.code)"
+          :to="
+            switchLocalePath(other.code) ||
+            localePath({ path: '/' }, other.code)
+          "
         >
           {{ other.name }}
         </NuxtLink>
