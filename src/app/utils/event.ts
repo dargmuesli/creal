@@ -1,53 +1,113 @@
-import type { CrealEvent, CrealGig } from '#shared/types/creal'
+import type { CrealEvent } from '#shared/types/creal'
+import type { CollectionItem } from '@dargmuesli/nuxt-vio/shared/types/fetch'
 
-type DateRange = Pick<CrealGig, 'dateEnd' | 'dateStart'>
+// Dates are those at the venue, not the visitor's. All events so far took place in Germany, one elsewhere needs a time zone field in Strapi.
+const TIME_ZONE = 'Europe/Berlin'
+const TYPICAL_SET_LENGTH_MS = 2 * 60 * 60 * 1000
 
-/**
- * The time span covering an event and all of its gigs. A gig can lie outside
- * of the event's own dates, e.g. after midnight following the last day.
- */
-export const getEventRange = ({
+export type EventStatus = 'live' | 'past' | 'upcoming'
+
+export type GigItem = {
+  /** e.g. "21 June 2025" */
+  date: string
+  /** e.g. "2025-06-21" */
+  day: string
+  end: Date
+  id: string
+  mix?: MixItem
+  start: Date
+  /** e.g. "22:45 to 00:15", or only the start when no end is known */
+  time: { end?: string; start: string }
+}
+
+export type EventItem = {
+  city: string
+  /** Date of the first set, e.g. "21 June 2025". */
+  date: string
+  dayOfMonth: string
+  gigs: GigItem[]
+  id: string
+  image?: string
+  month: string
+  title?: string
+  url?: string
+  venue?: string
+  year: string
+}
+
+export const toEventItem = ({
   event,
-  gigs,
+  imageUrl,
+  locale,
 }: {
-  event: DateRange
-  gigs: DateRange[]
-}): DateRange => {
-  if (!gigs.length) return event
+  event: CollectionItem<CrealEvent>
+  imageUrl?: string
+  locale: string
+}): EventItem => {
+  const format = (date: Date, options: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat(getDateLocale(locale), {
+      ...options,
+      timeZone: TIME_ZONE,
+    }).format(date)
 
-  const getTime = (date: string) => new Date(date).getTime()
-  const ranges = [event, ...gigs]
+  // An event covers whole days, its gigs tell when cReal plays.
+  const sets = event.gigs?.length ? event.gigs : [event]
+  const gigs = sets
+    .map((gig): GigItem => {
+      const start = new Date(gig.dateStart)
+      const end = gig.dateEnd ? new Date(gig.dateEnd) : undefined
+      const time = {
+        hour: '2-digit',
+        hourCycle: 'h23',
+        minute: '2-digit',
+      } as const
+
+      return {
+        date: format(start, { dateStyle: 'long' }),
+        day: new Intl.DateTimeFormat('en-CA', {
+          day: '2-digit',
+          month: '2-digit',
+          timeZone: TIME_ZONE,
+          year: 'numeric',
+        }).format(start),
+        end: end ?? new Date(start.getTime() + TYPICAL_SET_LENGTH_MS),
+        id: gig.documentId,
+        start,
+        time: {
+          end: end && format(end, time),
+          start: format(start, time),
+        },
+      }
+    })
+    .sort((a, b) => a.start.getTime() - b.start.getTime())
+  const first = gigs[0]!
+  const [city = '', ...venue] = (event.location ?? '').split(', ')
 
   return {
-    dateEnd: new Date(
-      Math.max(
-        ...ranges.map(({ dateEnd, dateStart }) =>
-          getTime(dateEnd ?? dateStart),
-        ),
-      ),
-    ).toISOString(),
-    dateStart: new Date(
-      Math.min(...ranges.map(({ dateStart }) => getTime(dateStart))),
-    ).toISOString(),
+    city: city.replace(' am Main', ''),
+    date: first.date,
+    dayOfMonth: first.day.slice(-2),
+    gigs,
+    id: event.documentId,
+    image: imageUrl,
+    month: format(first.start, { month: 'short' }).replace('.', ''),
+    title: event.title ?? undefined,
+    url: event.url ?? undefined,
+    venue: venue.join(', ') || undefined,
+    year: first.day.slice(0, 4),
   }
 }
 
-/**
- * Formats the calendar days of an event, e.g. "Jun 19 – 22, 2025".
- */
-export const formatEventDays = ({
-  event,
-  locale,
-}: {
-  event: Pick<CrealEvent, 'dateEnd'> & Pick<CrealGig, 'dateStart'>
-  locale: string
-}) => {
-  const start = new Date(event.dateStart)
+export const getEventStatus = (event: EventItem, now: Date): EventStatus => {
+  if (event.gigs.some(({ end, start }) => start <= now && now < end))
+    return 'live'
 
-  // Days are those at the venue, not the visitor's. All events so far took
-  // place in Germany, one elsewhere needs a time zone field in Strapi.
-  return new Intl.DateTimeFormat(locale, {
-    dateStyle: 'medium',
-    timeZone: 'Europe/Berlin',
-  }).formatRange(start, event.dateEnd ? new Date(event.dateEnd) : start)
+  return event.gigs.some(({ start }) => now < start) ? 'upcoming' : 'past'
 }
+
+/** The set that runs now or comes next. */
+export const getNextGig = (event: EventItem, now: Date) =>
+  event.gigs.find(({ end }) => now < end)
+
+export const getEventPlace = ({ city, venue }: EventItem) =>
+  [city, venue].filter(Boolean).join(', ')

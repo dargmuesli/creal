@@ -43,6 +43,6 @@ export default defineAppConfig({
         },
       },
     },
-    themeColor: '#202020',
+    themeColor: '#0b0b0b',
   },
 })

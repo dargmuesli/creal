@@ -9,6 +9,14 @@ export default defineNuxtConfig(
       css: ['~/assets/css/creal.css'],
       extends: ['@dargmuesli/nuxt-vio'],
       modules: ['@nuxt/fonts', '@nuxt/scripts'],
+      routeRules: Object.fromEntries(
+        ['', '/de'].flatMap((prefix) =>
+          ['/faq', '/suggestions', '/testimonials'].map((path) => [
+            prefix + path,
+            { redirect: { status: 301, to: prefix || '/' } },
+          ]),
+        ),
+      ),
       runtimeConfig: {
         creal: {
           s3: {
@@ -35,34 +43,9 @@ export default defineNuxtConfig(
           },
         },
       },
-      vue: {
-        compilerOptions: {
-          isCustomElement: (tag) =>
-            ['audio-neutral-skin', 'audio-player'].includes(tag),
-        },
-      },
       vite: {
         optimizeDeps: {
-          include: [
-            '@dargmuesli/nuxt-vio/shared/utils/constants',
-            '@headlessui/vue',
-            '@heroicons/vue/24/outline',
-            '@urql/core',
-            '@urql/devtools',
-            '@urql/exchange-graphcache',
-            '@urql/exchange-graphcache/default-storage',
-            '@urql/vue',
-            '@videojs/html/audio/neutral-skin',
-            '@videojs/html/audio/player',
-            '@vuelidate/core',
-            '@vuelidate/validators',
-            'clsx',
-            'html-to-text',
-            'lodash-es',
-            'marked',
-            'pretty-bytes',
-            'tailwind-merge',
-          ],
+          include: ['@dargmuesli/nuxt-vio/shared/utils/constants'],
         },
       },
 
@@ -72,6 +55,7 @@ export default defineNuxtConfig(
       },
       cookieControl: {
         isControlButtonEnabled: false,
+        isCssEnabled: false, // CrConsent draws the dialog
       },
       fonts: {
         families: [
@@ -81,6 +65,8 @@ export default defineNuxtConfig(
             global: true,
             formats: ['ttf'],
           },
+          { name: 'Instrument Sans', provider: 'google', weights: ['400 700'] },
+          { name: 'League Gothic', provider: 'google', weights: [400] },
         ],
       },
       gtag: {
@@ -124,7 +110,6 @@ export default defineNuxtConfig(
       services: {
         backend: { hasSubdomain: true, port: 3000 },
         creal: { hasSubdomain: true, port: 3000 },
-        'creal-postgraphile': { hasSubdomain: true, port: 5000 },
         'creal-strapi': { hasSubdomain: true, port: 1337 },
       },
       siteName: SITE_NAME,

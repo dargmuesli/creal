@@ -1,43 +1,29 @@
+export interface StrapiImage {
+  formats?: Partial<Record<'large' | 'medium' | 'small', { url: string }>>
+  url: string
+}
+
 export interface CrealGig {
-  dateEnd?: string
+  dateEnd?: string | null
   dateStart: string
-  location?: string
-  title: string
-  description?: string
-  image?: {
-    url: string
-  }
-  url?: string
+  documentId: string
 }
 
 export interface CrealEvent {
-  dateEnd?: string
-  dateStart?: string
-  location?: string
-  title?: string
-  description?: string
-  image?: {
-    url: string
-  }
-  url?: string
-  gigs?: (CrealGig & {
-    documentId: string
-    id: number
-  })[]
-}
-
-export interface CrealFaq {
-  answer: string
-  title: string
-  isFocused: boolean
+  dateEnd?: string | null
+  dateStart: string
+  gigs?: CrealGig[]
+  image?: StrapiImage | null
+  /** "City, Venue" or only the city. */
+  location?: string | null
+  title?: string | null
+  url?: string | null
 }
 
 export interface CrealTestimonial {
-  link?: string
+  link?: string | null
   name: string
-  picture: {
-    url: string
-  }
+  picture?: StrapiImage | null
   quote: string
   role: string
 }

@@ -15,10 +15,6 @@ export const GET_CSP = ({
     name: 'backend',
     path: 'api/',
   })
-  const hrefPostgraphile = getSiteServiceHref({
-    allowInternal: false,
-    name: 'creal-postgraphile',
-  })
   const hrefS3 = `https://${crealS3EndpointHost}`
   const hrefStrapi = getSiteServiceHref({
     allowInternal: false,
@@ -29,21 +25,19 @@ export const GET_CSP = ({
     // creal
     'connect-src': [
       hrefBackend, // contact form
-      hrefPostgraphile,
       hrefStrapi,
     ],
     'font-src': ["'self'"], // og-image
     'form-action': ["'self'"],
     'img-src': [
-      hrefStrapi,
-      hrefS3, // playlist cover
+      hrefStrapi, // photos
     ],
     'media-src': [
-      hrefS3, // music
+      hrefS3, // mixes and videos
     ],
     'report-to': 'sentry',
     'style-src': [
-      "'unsafe-inline'", // TODO: remove when Nuxt loading indicator and headlessui (Dialog) work without it
+      "'unsafe-inline'", // TODO: remove when the Nuxt loading indicator works without it
     ],
   }
 }

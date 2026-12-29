@@ -1,31 +1,144 @@
+/* stylelint-disable at-rule-no-deprecated */
+/* stylelint-disable at-rule-no-unknown */
+/* stylelint-disable at-rule-prelude-no-invalid */
+/* stylelint-disable custom-property-empty-line-before */
 /* stylelint-disable custom-property-pattern */
 /* stylelint-disable import-notation */
+/* stylelint-disable no-invalid-position-declaration */
 /* stylelint-disable plugin/no-unsupported-browser-features */
 
 @import '../../../node_modules/@dargmuesli/nuxt-vio/app/assets/css/vio.css';
 
-@layer theme {
-  :root, :host {
-    --color-vio-primary-bg: #ecc94b;
-    --color-vio-primary-text: var(--color-gray-900);
-    --text-xs--line-height: var(--line-height-snug);
-    --text-sm--line-height: var(--line-height-snug);
-    --text-base--line-height: var(--line-height-snug);
-    --text-lg--line-height: var(--line-height-snug);
-    --text-xl--line-height: var(--line-height-snug);
-    --text-2xl--line-height: var(--line-height-snug);
-    --text-3xl--line-height: var(--line-height-snug);
-    --text-4xl--line-height: var(--line-height-snug);
-    --text-5xl--line-height: var(--line-height-snug);
-    --text-6xl--line-height: var(--line-height-snug);
-    --text-7xl--line-height: var(--line-height-snug);
-    --text-8xl--line-height: var(--line-height-snug);
-    --text-9xl--line-height: var(--line-height-snug);
+@theme {
+  --font-display: 'League Gothic', impact, sans-serif;
+  --font-sans: 'Instrument Sans', arial, sans-serif;
+
+  --color-ink: #0b0b0b;
+  --color-paper: #f4f4f2;
+  --color-mute: #b4b4b0;
+  --color-mute-dark: #55554f;
+  --color-line: #3a3a38;
+  --color-line-light: #c9c9c4;
+  --color-field: #7a7a76;
+  --color-raised: #1c1c1b;
+  --color-creal: #ecc94b;
+  --color-creal-bright: #f7db6d;
+  --color-error: #ff8f7a;
+
+  /* the site has a single look, whatever color mode vio picks */
+  --color-background-bright: var(--color-ink);
+  --color-background-dark: var(--color-ink);
+  --color-text-bright: var(--color-paper);
+  --color-text-dark: var(--color-paper);
+  --color-link-bright: var(--color-creal);
+  --color-link-dark: var(--color-creal);
+  --color-vio-primary-bg: var(--color-creal);
+  --color-vio-primary-text: var(--color-ink);
+}
+
+@layer base {
+  html {
+    @apply scheme-dark;
+  }
+
+  body {
+    @apply font-sans text-[17px] leading-normal;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-left font-normal;
+  }
+
+  a:focus,
+  button:focus {
+    box-shadow: none;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus-color, var(--color-creal));
+    outline-offset: 3px;
   }
 }
 
-@layer components {
-  .bg-creal {
-    background-image: url("/creal.webp")
+@utility site-width {
+  width: min(100% - 2.5rem, 84rem);
+  margin-inline: auto;
+
+  @variant md {
+    width: min(100% - 6rem, 84rem);
+  }
+}
+
+/* Surfaces that are not dark need a dark focus ring. */
+@utility surface-paper {
+  --focus-color: var(--color-ink);
+
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+@utility surface-creal {
+  --focus-color: var(--color-ink);
+
+  background: var(--color-creal);
+  color: var(--color-ink);
+}
+
+@utility title-1 {
+  @apply font-display text-[clamp(4rem,23vw,5.75rem)] leading-[0.86] wrap-break-word hyphens-auto md:text-[10rem];
+}
+
+@utility title-2 {
+  @apply font-display text-[4rem] leading-[0.92] md:text-[7rem];
+}
+
+@utility title-3 {
+  @apply font-display text-[3.25rem] leading-[0.95] md:text-[4.5rem];
+}
+
+@utility title-4 {
+  @apply font-display text-[2.375rem] leading-none md:text-5xl;
+}
+
+@utility lead {
+  @apply max-w-140 text-xl leading-[1.4] md:text-2xl;
+}
+
+@utility small {
+  @apply text-base leading-[1.4];
+}
+
+@utility link {
+  @apply inline-block py-2.5 font-semibold underline underline-offset-4;
+}
+
+@utility hover-line {
+  @apply hover:underline hover:decoration-3 hover:underline-offset-4;
+}
+
+@utility photo {
+  @apply block h-full w-full object-cover grayscale;
+}
+
+/* Photos settle while they scroll into view. */
+@utility photo-settle {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: photo-settle linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes photo-settle {
+  from {
+    scale: 1.07;
+  }
+
+  to {
+    scale: 1;
   }
 }

@@ -1,17 +1,15 @@
 <script setup lang="ts">
 const localePath = useLocalePath()
-const route = useRoute()
+const { playlist, track } = useRoute().query
 
-const playlist =
-  typeof route.query.playlist === 'string' ? route.query.playlist : undefined
-const track =
-  typeof route.query.track === 'string' ? route.query.track : undefined
-
-// Redirects legacy query-param links to the new path-based /mixes scheme.
+// Links from before mixes had an address of their own.
 await navigateTo(
-  track
-    ? localePath({ path: getTrackPath(playlist, track) })
-    : localePath({ path: getCollectionPath(playlist) }),
+  localePath({
+    path:
+      typeof playlist === 'string' && typeof track === 'string'
+        ? getTrackPath(playlist, track)
+        : MIXES_PATH,
+  }),
   { redirectCode: 301 },
 )
 </script>
