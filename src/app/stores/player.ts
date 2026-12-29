@@ -24,6 +24,8 @@ export const usePlayerStore = defineStore('player', () => {
   const videoElement = shallowRef<HTMLMediaElement>()
   const stages = shallowReactive<Partial<Record<VideoStage, HTMLElement>>>({})
 
+  /** After a reload nothing is loaded until the visitor continues, so a video has no picture yet. */
+  const isLoaded = computed(() => !['blocked', 'idle'].includes(status.value))
   const isPlaying = computed(() =>
     ['loading', 'playing'].includes(status.value),
   )
@@ -35,6 +37,7 @@ export const usePlayerStore = defineStore('player', () => {
     audioElement,
     duration,
     isExpanded,
+    isLoaded,
     isPlaying,
     mix,
     mode,

@@ -8,7 +8,7 @@
       v-on="mediaListeners"
     />
     <div
-      v-show="stageRect"
+      v-show="stageRect && store.isLoaded"
       class="overflow-hidden bg-black"
       :class="
         stageName === 'dock'

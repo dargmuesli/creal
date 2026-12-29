@@ -43,7 +43,7 @@ const store = usePlayerStore()
 const { isCurrent, toggle } = usePlayer()
 const { t } = useI18n()
 
-const isShown = computed(() => isCurrent(mix, 'video'))
+const isShown = computed(() => isCurrent(mix, 'video') && store.isLoaded)
 const isPlaying = computed(() => isCurrent(mix) && store.isPlaying)
 const label = computed(() => {
   if (isPlaying.value) return t('pause')

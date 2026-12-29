@@ -18,7 +18,9 @@
       </div>
       <div class="grid gap-5 md:gap-10 lg:grid-cols-[7fr_5fr] lg:gap-15">
         <div class="min-w-0">
-          <CrPlayerStage v-if="store.mode === 'video'" stage="full" />
+          <CrPlayerStage v-if="store.mode === 'video'" stage="full">
+            <CrPlayerCover class="h-full" :mix="store.mix" />
+          </CrPlayerStage>
           <CrPlayerCover v-else class="aspect-video" :mix="store.mix" />
           <div
             v-if="store.mix.videos.length"
