@@ -1,3 +1,10 @@
+## [7.4.4](https://github.com/dargmuesli/creal/compare/7.4.3...7.4.4) (2026-12-29)
+
+### Bug Fixes
+
+* **mixes:** drop trailing slash from collection urls ([#720](https://github.com/dargmuesli/creal/issues/720)) ([c0d623a](https://github.com/dargmuesli/creal/commit/c0d623a6cc6171857ca39d8eac3eaa6b6d20ced8))
+* **seo:** stop lowercasing canonicals ([#719](https://github.com/dargmuesli/creal/issues/719)) ([29f8b0b](https://github.com/dargmuesli/creal/commit/29f8b0b4ce72747c8e65aee603d4d1286054e1cd))
+
 ## [7.4.3](https://github.com/dargmuesli/creal/compare/7.4.2...7.4.3) (2026-12-29)
 
 ### Bug Fixes
