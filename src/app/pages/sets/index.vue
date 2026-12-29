@@ -43,8 +43,7 @@
         </li>
       </ul>
       <template v-if="archive.length">
-        <h2 class="title-2 mt-24 mb-3">{{ t('archive') }}</h2>
-        <p class="lead text-mute mb-10">{{ archiveText }}</p>
+        <h2 class="title-2 mt-24 mb-10">{{ t('archive') }}</h2>
         <div class="grid gap-12 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
           <section v-for="{ year, items } in years" :key="year">
             <h3 class="title-4 mb-3">{{ year }}</h3>
@@ -105,19 +104,6 @@ const years = computed(() => {
     }))
 })
 const archive = computed(() => years.value.flatMap(({ items }) => items))
-const archiveText = computed(() => {
-  const monthly = archive.value.filter(({ month }) => month)
-  const counts = t('archiveCounts', {
-    first: monthly.at(-1)?.date,
-    last: monthly[0]?.date,
-    monthly: monthly.length,
-    yearly: archive.value.length - monthly.length,
-  })
-
-  return archive.value.every(({ hasTracklist }) => hasTracklist)
-    ? `${counts} ${t('archiveTracklists')}`
-    : counts
-})
 
 useCrealHeadDefault({
   description: t('description'),
@@ -128,8 +114,6 @@ useCrealHeadDefault({
 <i18n lang="yaml">
 de:
   archive: Trap Nation Radio
-  archiveCounts: '{monthly} Monats- und {yearly} Jahressets, {first} bis {last}.'
-  archiveTracklists: Jedes mit Tracklist.
   description: Alle Live Sets von cReal zum Anhören, dazu Trap Nation Radio mit Tracklists.
   fullYear: Ganzes Jahr
   loading: Sets werden geladen
@@ -137,8 +121,6 @@ de:
   mixesFailed: Die Sets konnten nicht geladen werden.
 en:
   archive: Trap Nation Radio
-  archiveCounts: '{monthly} monthly and {yearly} yearly sets, {first} to {last}.'
-  archiveTracklists: Each one has a tracklist.
   description: All live sets by cReal to listen to, plus Trap Nation Radio with tracklists.
   fullYear: Full year
   loading: Loading sets
