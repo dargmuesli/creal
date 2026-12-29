@@ -127,21 +127,21 @@ useCrealHeadDefault({
 
 <i18n lang="yaml">
 de:
-  archive: Trap-Nation-Archiv
-  archiveCounts: '{monthly} Monatsmixe und {yearly} Jahresmixe, {first} bis {last}.'
-  archiveTracklists: Jeder mit Tracklist.
-  description: Alle Mixe von cReal zum Anhören, dazu das Trap-Nation-Archiv mit Tracklists.
+  archive: Trap Nation Radio
+  archiveCounts: '{monthly} Monats- und {yearly} Jahressets, {first} bis {last}.'
+  archiveTracklists: Jedes mit Tracklist.
+  description: Alle Live Sets von cReal zum Anhören, dazu Trap Nation Radio mit Tracklists.
   fullYear: Ganzes Jahr
-  loading: Mixe werden geladen
-  mixes: Mixe
-  mixesFailed: Die Mixe konnten nicht geladen werden.
+  loading: Sets werden geladen
+  mixes: Live Sets
+  mixesFailed: Die Sets konnten nicht geladen werden.
 en:
-  archive: Trap Nation archive
-  archiveCounts: '{monthly} monthly and {yearly} yearly mixes, {first} to {last}.'
+  archive: Trap Nation Radio
+  archiveCounts: '{monthly} monthly and {yearly} yearly sets, {first} to {last}.'
   archiveTracklists: Each one has a tracklist.
-  description: All mixes by cReal to listen to, plus the Trap Nation archive with tracklists.
+  description: All live sets by cReal to listen to, plus Trap Nation Radio with tracklists.
   fullYear: Full year
-  loading: Loading mixes
-  mixes: Mixes
-  mixesFailed: The mixes didn’t load.
+  loading: Loading sets
+  mixes: Live Sets
+  mixesFailed: The sets didn’t load.
 </i18n>

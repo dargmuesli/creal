@@ -133,7 +133,7 @@ onMounted(() => (collapseButton.value?.$el as HTMLElement | undefined)?.focus())
 de:
   audio: Nur Audio
   closePlayer: Player schließen
-  failed: Dieser Mix konnte nicht geladen werden.
+  failed: Dieses Set konnte nicht geladen werden.
   minimize: Player verkleinern
   mode: Wiedergabe
   nowPlaying: Jetzt läuft
@@ -144,7 +144,7 @@ de:
 en:
   audio: Audio only
   closePlayer: Close player
-  failed: This mix didn’t load.
+  failed: This set didn’t load.
   minimize: Minimize player
   mode: Playback
   nowPlaying: Now playing

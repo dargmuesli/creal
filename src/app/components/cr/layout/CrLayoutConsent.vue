@@ -82,22 +82,22 @@ const save = (isAllowed: boolean) => {
 <i18n lang="yaml">
 de:
   accept: Akzeptieren
-  analytics: 'Google Analytics: Besuche, gestartete Mixe, gesendete Anfragen'
+  analytics: 'Google Analytics: Besuche, gestartete Sets, gesendete Anfragen'
   cookies: Cookies
   decline: Ablehnen
   more: Einstellungen
-  necessary: 'Notwendig: deine Cookie-Auswahl und der zuletzt gehörte Mix'
-  question: Darf cReal mit Google Analytics zählen, wie oft jemand die Seite besucht, einen Mix startet oder eine Anfrage sendet?
+  necessary: 'Notwendig: deine Cookie-Auswahl und das zuletzt gehörte Set'
+  question: Darf cReal mit Google Analytics zählen, wie oft jemand die Seite besucht, ein Set startet oder eine Anfrage sendet?
   save: Auswahl speichern
   settings: Cookie-Einstellungen
 en:
   accept: Accept
-  analytics: 'Google Analytics: visits, started mixes, sent requests'
+  analytics: 'Google Analytics: visits, started sets, sent requests'
   cookies: Cookies
   decline: Decline
   more: Settings
-  necessary: 'Necessary: your cookie choice and the mix you were playing'
-  question: May cReal use Google Analytics to count visits, started mixes and sent requests?
+  necessary: 'Necessary: your cookie choice and the set you were playing'
+  question: May cReal use Google Analytics to count visits, started sets and sent requests?
   save: Save choice
   settings: Cookie settings
 </i18n>

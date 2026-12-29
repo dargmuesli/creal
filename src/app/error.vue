@@ -58,14 +58,14 @@ de:
   failedText: Bitte versuch es gleich noch einmal.
   failedTitle: Da ist etwas schiefgelaufen
   home: Zur Startseite
-  listen: Einen Mix hören
+  listen: Ein Set hören
   missingText: Diese Adresse gibt es nicht oder nicht mehr.
   missingTitle: Seite nicht gefunden
 en:
   failedText: Please try again in a moment.
   failedTitle: Something went wrong
   home: Go to the home page
-  listen: Listen to a mix
+  listen: Listen to a set
   missingText: This address doesn’t exist, or no longer does.
   missingTitle: Page not found
 </i18n>

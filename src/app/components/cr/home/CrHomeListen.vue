@@ -108,18 +108,18 @@ const toggleAudio = () =>
 
 <i18n lang="yaml">
 de:
-  all: Alle Mixe
+  all: Alle Sets
   audioOnly: Nur Audio
   credit: Visuals von Dalini, Video von LoungeControl
-  failed: Die Mixe konnten nicht geladen werden.
+  failed: Die Sets konnten nicht geladen werden.
   flashing: Enthält Lichtblitze.
   pauseAudio: Audio pausieren
   title: Reinhören
 en:
-  all: All mixes
+  all: All sets
   audioOnly: Audio only
   credit: Visuals by Dalini, video by LoungeControl
-  failed: The mixes didn’t load.
+  failed: The sets didn’t load.
   flashing: Contains flashing lights.
   pauseAudio: Pause audio
   title: Listen

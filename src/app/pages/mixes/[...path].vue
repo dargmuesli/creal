@@ -232,38 +232,38 @@ if (mix.value) {
 
 <i18n lang="yaml">
 de:
-  allMixes: Alle Mixe
+  allMixes: Alle Sets
   date: Datum
   download: Herunterladen, {size}
   flashing: Das Video enthält Lichtblitze.
   fromStart: Von Anfang an
   fromTime: Ab {time}
   length: Länge
-  mix: Mix
-  mixesFailed: Die Mixe konnten nicht geladen werden.
+  mix: Set
+  mixesFailed: Die Sets konnten nicht geladen werden.
   note: Hinweis
   recordedAt: Aufgenommen in
   share: Teilen
-  shareTitle: Diesen Mix teilen
+  shareTitle: Dieses Set teilen
   sound: Sound
   tracklist: Tracklist
   tracklistHint: Tippe auf einen Track, um dorthin zu springen.
   video: Video
   visuals: Visuals
 en:
-  allMixes: All mixes
+  allMixes: All sets
   date: Date
   download: Download, {size}
   flashing: The video contains flashing lights.
   fromStart: From the start
   fromTime: From {time}
   length: Length
-  mix: Mix
-  mixesFailed: The mixes didn’t load.
+  mix: Set
+  mixesFailed: The sets didn’t load.
   note: Note
   recordedAt: Recorded at
   share: Share
-  shareTitle: Share this mix
+  shareTitle: Share this set
   sound: Sound
   tracklist: Tracklist
   tracklistHint: Tap a song to jump to it.

@@ -22,9 +22,9 @@ const { t } = useI18n()
 
 <i18n lang="yaml">
 de:
-  position: Position im Mix
+  position: Position im Set
 en:
-  position: Position in the mix
+  position: Position in the set
 </i18n>
 
 <style scoped>

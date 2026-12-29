@@ -123,7 +123,7 @@ de:
   main: Hauptmenü
   menuClose: Menü schließen
   menuOpen: Menü öffnen
-  mixes: Mixe
+  mixes: Sets
 en:
   book: Book cReal
   booking: Booking
@@ -132,5 +132,5 @@ en:
   main: Main
   menuClose: Close menu
   menuOpen: Open menu
-  mixes: Mixes
+  mixes: Sets
 </i18n>
