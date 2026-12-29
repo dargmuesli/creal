@@ -72,8 +72,7 @@ The navigation shows Mixes, Events and Booking, with Booking standing out.
    The venue and the date stand below the city, such as "Süss. War Gestern" in Berlin and "KinkZ" in Cologne.
    Each city appears only once.
    Upcoming dates come first when there are any. Otherwise the section consists of highlights only, without a notice that nothing is planned.
-5. **Photos and footage**: a few large ones of the booth, the crowd and cReal.
-6. **Your event**: one calm section that shows the full range in four groups:
+5. **Your event**: one calm section that shows the full range in four groups:
    - Clubs and bars: club nights, bar evenings.
    - Underground and festivals: hacker camps, open airs, Pride.
    - Private parties: weddings, graduation balls.
@@ -81,11 +80,11 @@ The navigation shows Mixes, Events and Booking, with Booking standing out.
 
    Each group opens the booking form with that occasion selected.
    The text promises preparation for what the guests love, including music cReal has not played before.
-7. **What hosts say**: the three quotes side by side, each with a large portrait, in this order: Annika, Daniel, Alex.
+6. **What hosts say**: the three quotes side by side, each with a large portrait, in this order: Annika, Daniel, Alex.
    The quote from the graduation ball comes first, as it praises taking wishes and reading the mood.
-8. **About**: three or four short paragraphs. Organizing events and rapping double times appear here as traits, not as services.
+7. **About**: three or four short paragraphs. Organizing events and rapping double times appear here as traits, not as services.
    The favorite sounds belong here too, named as taste: acid techno, bounce and house.
-9. **Booking**: the call to action, repeated.
+8. **Booking**: the call to action, repeated.
 
 ### Mixes
 
