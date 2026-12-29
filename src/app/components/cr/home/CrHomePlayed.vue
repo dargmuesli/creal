@@ -29,7 +29,7 @@ const { t } = useI18n()
 <i18n lang="yaml">
 de:
   all: Alle Events
-  title: Bekannt aus
+  title: Aufgelegt in
 en:
   all: All events
   title: As seen in
