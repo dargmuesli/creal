@@ -1,3 +1,9 @@
+## [7.4.6](https://github.com/dargmuesli/creal/compare/7.4.5...7.4.6) (2026-12-29)
+
+### Bug Fixes
+
+* **privacy-policy:** name the services in use ([#724](https://github.com/dargmuesli/creal/issues/724)) ([f6b39f0](https://github.com/dargmuesli/creal/commit/f6b39f032d69d5f1ea4a1129858757cc4d0c1a10))
+
 ## [7.4.5](https://github.com/dargmuesli/creal/compare/7.4.4...7.4.5) (2026-12-29)
 
 ### Bug Fixes
