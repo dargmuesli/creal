@@ -1,3 +1,9 @@
+## [7.4.3](https://github.com/dargmuesli/creal/compare/7.4.2...7.4.3) (2026-12-29)
+
+### Bug Fixes
+
+* **deps:** bump node-forge from 1.4.6 to 1.5.0 ([#721](https://github.com/dargmuesli/creal/issues/721)) ([feb46f0](https://github.com/dargmuesli/creal/commit/feb46f0fc77d9a8d06fe8c5dd6a6a94d01466e05))
+
 ## [7.4.2](https://github.com/dargmuesli/creal/compare/7.4.1...7.4.2) (2026-12-28)
 
 ### Bug Fixes
