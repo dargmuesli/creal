@@ -24,7 +24,7 @@ They should think "that is the quality I want", not "that is not for us".
 Take from it:
 
 - One stage scene across the whole first screen, a silent video loop with a photo behind it, and the artist name set huge on top.
-- A single line for the sound, and a strip of the strongest credentials right below.
+- A single line below the name, and a strip of the strongest credentials right below.
 - Dates set like a tour poster: large day, large name, small place.
 - Past highlights, picked by hand instead of listed in full.
 - A short artist story, and very few words elsewhere.
@@ -61,8 +61,9 @@ The navigation shows Mixes, Events and Booking, with Booking standing out.
 
 ### Home
 
-1. **First screen**: the stage as a silent video loop, the name, a line for the sound, and two actions: listen and book.
-   The sound, in this order: "Acid Techno, Bounce, House".
+1. **First screen**: the stage as a silent video loop, the name, one line on the range of gigs, and two actions: listen and book.
+   The line: "DJ, from underground clubs to weddings".
+   It names no genres: those are cReal's taste, not the limit of what cReal plays, and they would turn away hosts who want pop.
    If an event is running or announced, it appears here.
 2. **Cities**: a strip or a poster of names, large, without explanations.
    Hamburg, Berlin, Cologne, Frankfurt, Karlsruhe, Potsdam, Kassel.
@@ -71,9 +72,17 @@ The navigation shows Mixes, Events and Booking, with Booking standing out.
 4. **Played at**: five to seven highlights in tour poster style, led by city and quarter instead of event name, then a link to all events.
    Upcoming dates come first when there are any. Otherwise the section consists of highlights only, without a notice that nothing is planned.
 5. **Photos and footage**: a few large ones of the booth, the crowd and cReal.
-6. **Your event**: one calm section for everyone who is not a club. The music follows the occasion, from a company party to a graduation ball.
+6. **Your event**: one calm section that shows the full range in four groups:
+   - Clubs and bars: club nights, bar evenings.
+   - Underground and festivals: hacker camps, open airs, Pride.
+   - Private parties: weddings, graduation balls.
+   - Companies and trade fairs: staff parties, conferences, fair stands.
+
+   Each group opens the booking form with that occasion selected.
+   The text promises preparation for what the guests love, including music cReal has not played before.
    The quote from the graduation ball belongs here, as it praises exactly that: taking wishes and reading the mood.
 7. **About**: three or four short paragraphs. Organizing events and rapping double times appear here as traits, not as services.
+   The favorite sounds belong here too, named as taste: acid techno, bounce and house.
 8. **Booking**: the call to action, repeated.
 
 ### Mixes
@@ -106,6 +115,7 @@ The navigation shows Mixes, Events and Booking, with Booking standing out.
 ### Booking
 
 - Fields: date, place, occasion, name, email address, message. "Not fixed yet" is a valid date.
+- The occasions are the four groups from Home plus "Something else".
 - Only email address, name and message are required.
 - One quote next to the form, and a line on what happens after sending.
 - A link to the rider, with its short version: a table, a socket and an audio connection.
