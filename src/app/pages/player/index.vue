@@ -8,7 +8,7 @@ await navigateTo(
     path:
       typeof playlist === 'string' && typeof track === 'string'
         ? getTrackPath(playlist, track)
-        : MIXES_PATH,
+        : SETS_PATH,
   }),
   { redirectCode: 301 },
 )

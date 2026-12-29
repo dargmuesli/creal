@@ -90,7 +90,7 @@ const { y } = useWindowScroll()
 
 const isSolid = computed(() => !isOverlay || y.value > 40)
 const links = computed(() => [
-  { label: t('mixes'), path: '/mixes' },
+  { label: t('mixes'), path: '/sets' },
   { label: t('events'), path: '/events' },
 ])
 

@@ -1,6 +1,6 @@
 <template>
   <div class="site-width pt-10 pb-16 md:pt-16 md:pb-30">
-    <NuxtLink class="link" :to="localePath({ path: MIXES_PATH })">
+    <NuxtLink class="link" :to="localePath({ path: SETS_PATH })">
       {{ t('allMixes') }}
     </NuxtLink>
     <template v-if="mixesError">
@@ -110,7 +110,7 @@ const checkAddress = async () => {
   if (mixesError.value || mix.value) return
 
   if (mixes.value.some(({ collection }) => collection === path))
-    await navigateTo(localePath({ path: MIXES_PATH }), { redirectCode: 301 })
+    await navigateTo(localePath({ path: SETS_PATH }), { redirectCode: 301 })
   else throw createError({ fatal: true, status: 404 })
 }
 

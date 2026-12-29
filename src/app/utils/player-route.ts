@@ -1,4 +1,4 @@
-export const MIXES_PATH = '/mixes'
+export const SETS_PATH = '/sets'
 
 // Matches how vue-router spells route.path, which the canonical link is built
 // from. encodeURIComponent would also escape characters like "," and "'",
@@ -15,7 +15,7 @@ const encodeSegment = (segment: string) =>
 /** The address of a mix, without the locale. */
 export const getTrackPath = (collection: string, fileName: string) =>
   [
-    MIXES_PATH,
+    SETS_PATH,
     ...collection.split('/').map(encodeSegment),
     encodeSegment(fileName),
   ].join('/')

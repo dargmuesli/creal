@@ -7,9 +7,9 @@
         <p class="lead mt-6 mb-8">{{ text }}</p>
         <div class="flex flex-wrap gap-4">
           <CrButton
-            :to="localePath({ path: '/mixes' })"
+            :to="localePath({ path: '/sets' })"
             variant="creal"
-            @click.capture.exact.prevent="leave('/mixes')"
+            @click.capture.exact.prevent="leave('/sets')"
           >
             {{ t('listen') }}
           </CrButton>

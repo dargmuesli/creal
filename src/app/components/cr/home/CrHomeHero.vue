@@ -51,7 +51,7 @@
           <div class="grid grid-cols-2 gap-3 md:flex md:gap-4">
             <CrButton
               class="max-md:px-2.5!"
-              :to="featured ? undefined : localePath({ path: '/mixes' })"
+              :to="featured ? undefined : localePath({ path: '/sets' })"
               variant="creal"
               @click="listen"
             >

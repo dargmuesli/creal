@@ -10,12 +10,20 @@ export default defineNuxtConfig(
       extends: ['@dargmuesli/nuxt-vio'],
       modules: ['@nuxt/fonts', '@nuxt/scripts'],
       routeRules: Object.fromEntries(
-        ['', '/de'].flatMap((prefix) =>
-          ['/faq', '/suggestions', '/testimonials'].map((path) => [
+        ['', '/de'].flatMap((prefix) => [
+          ...['/faq', '/suggestions', '/testimonials'].map((path) => [
             prefix + path,
             { redirect: { status: 301, to: prefix || '/' } },
           ]),
-        ),
+          [
+            `${prefix}/mixes`,
+            { redirect: { status: 301, to: `${prefix}/sets` } },
+          ],
+          [
+            `${prefix}/mixes/**`,
+            { redirect: { status: 301, to: `${prefix}/sets/**` } },
+          ],
+        ]),
       ),
       runtimeConfig: {
         creal: {
@@ -92,7 +100,7 @@ export default defineNuxtConfig(
         // Mixes come from S3, not Nuxt pages, and change independently of
         // deploys, so they're resolved by this source at runtime rather
         // than baked in at build time (which `zeroRuntime` would require).
-        exclude: ['/player'], // only redirects legacy links to /mixes
+        exclude: ['/player'], // only redirects legacy links to /sets
         sources: ['/api/__sitemap__/mixes'],
         zeroRuntime: false,
       },

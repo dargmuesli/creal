@@ -3,7 +3,7 @@
     <div class="site-width">
       <div class="mb-8 flex items-end justify-between gap-6">
         <h2 class="title-2">{{ t('title') }}</h2>
-        <CrButton class="max-md:hidden" :to="localePath({ path: '/mixes' })">
+        <CrButton class="max-md:hidden" :to="localePath({ path: '/sets' })">
           {{ t('all') }}
         </CrButton>
       </div>
@@ -50,7 +50,7 @@
       </template>
       <CrButton
         class="mt-6 w-full md:hidden"
-        :to="localePath({ path: '/mixes' })"
+        :to="localePath({ path: '/sets' })"
       >
         {{ t('all') }}
       </CrButton>
