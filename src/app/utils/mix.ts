@@ -32,6 +32,9 @@ const toUtcDate = (date: string) => new Date(`${date}T00:00:00Z`)
 export const toMixItem = (mix: Mix, locale: string): MixItem => {
   const base = {
     ...mix,
+    image: mix.fileName.includes('Trap Nation Mix')
+      ? '/assets/static/images/trap-nation-mix.jpg'
+      : undefined,
     isOwn: mix.collection === OWN_COLLECTION,
     path: getTrackPath(mix.collection, mix.fileName),
   }
