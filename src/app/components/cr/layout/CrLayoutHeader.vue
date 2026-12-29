@@ -90,8 +90,8 @@ const { y } = useWindowScroll()
 
 const isSolid = computed(() => !isOverlay || y.value > 40)
 const links = computed(() => [
-  { label: t('mixes'), path: '/sets' },
   { label: t('events'), path: '/events' },
+  { label: t('mixes'), path: '/sets' },
 ])
 
 // Pages below a section belong to it too, which the router only knows for nested routes.
