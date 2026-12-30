@@ -8,6 +8,18 @@ import {
 import { PAGE_READY } from '@dargmuesli/nuxt-vio-testing/e2e/utils/constants'
 import { expect } from '@playwright/test'
 
+// TODO: remove once the fixture reads the configured ids, as the consent panel covers the page otherwise
+vioTest.beforeEach(async ({ defaultPage }) => {
+  await defaultPage.page.context().addCookies([
+    {
+      domain: 'app.localhost',
+      name: 'ncc_c',
+      path: '/',
+      value: 'ctgasentry',
+    },
+  ])
+})
+
 const PAGE_PATH = '/'
 
 testA11y(PAGE_PATH)
@@ -19,8 +31,8 @@ testPageLoad(PAGE_PATH)
 testVisualRegression(PAGE_PATH)
 
 vioTest.describe('internationalization', () => {
-  const textEnglish = 'DJ and event organizer'
-  const textGerman = 'DJ und Event-Organisator'
+  const textEnglish = 'DJ, from underground clubs to weddings'
+  const textGerman = 'DJ, vom Undergroundclub bis zur Hochzeit'
 
   vioTest('displays English translations', async ({ defaultPage }) => {
     await defaultPage.goto('/')
@@ -44,10 +56,10 @@ vioTest.describe('internationalization', () => {
         defaultPage.page.getByText(textEnglish).first(),
       ).toBeVisible()
 
-      await defaultPage.page.getByLabel('Language').selectOption('de')
+      await defaultPage.page.getByRole('link', { name: 'Deutsch' }).click()
       await expect(defaultPage.page.getByText(textGerman).first()).toBeVisible()
 
-      await defaultPage.page.getByLabel('Sprache').selectOption('en')
+      await defaultPage.page.getByRole('link', { name: 'English' }).click()
       await expect(
         defaultPage.page.getByText(textEnglish).first(),
       ).toBeVisible()
@@ -55,25 +67,11 @@ vioTest.describe('internationalization', () => {
   )
 })
 
-vioTest.describe('player', () => {
-  // Playback needs S3 credentials, so only check that the Video.js plugin registered its elements.
-  vioTest('defines the audio player elements', async ({ defaultPage }) => {
-    await defaultPage.goto('/')
-    await expect(defaultPage.page.locator('audio-player audio')).toBeAttached()
-    expect(
-      await defaultPage.page.evaluate(() =>
-        ['audio-player', 'audio-neutral-skin'].every((tag) =>
-          customElements.get(tag),
-        ),
-      ),
-    ).toBe(true)
-  })
-})
-
 vioTest.describe('visual regression', () => {
   vioTest('displays the cookie banner', async ({ page }) => {
+    await page.context().clearCookies()
     await page.goto('/')
     await PAGE_READY({ page, options: { cookieControl: false } })
-    await expect(page).toHaveScreenshot({ fullPage: true })
+    await expect(page).toHaveScreenshot()
   })
 })

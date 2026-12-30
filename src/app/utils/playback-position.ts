@@ -1,9 +1,12 @@
+import type { PlayerMode } from '#shared/types/player'
+
 // Persists the playback position of the current track so a page reload can
 // resume where the user left off. Client-only: every access is guarded so
 // nothing touches storage during server rendering.
 const STORAGE_KEY = 'creal:playback-position'
 
 export interface PlaybackPosition {
+  mode?: PlayerMode
   trackKey: string
   time: number
 }
@@ -42,25 +45,15 @@ const removeStored = (): void => {
   }
 }
 
-// Returns the saved position for `trackKey`, or undefined when there is none.
-export const readPlaybackPosition = (trackKey: string): number | undefined => {
-  const stored = readStored()
-
-  if (!stored || stored.trackKey !== trackKey) return
-
-  return stored.time
-}
-
 // Returns the full saved playback state (which track, and where in it), or
-// undefined when nothing is saved. Used to restore the playback context
-// after a reload on a page that is not the track's own URL.
+// undefined when nothing is saved.
 export const readSavedPlayback = (): PlaybackPosition | undefined =>
   readStored()
 
-export const writePlaybackPosition = (trackKey: string, time: number): void => {
-  if (!Number.isFinite(time) || time < 0) return
+export const writePlaybackPosition = (position: PlaybackPosition): void => {
+  if (!Number.isFinite(position.time) || position.time < 0) return
 
-  writeStored({ trackKey, time })
+  writeStored(position)
 }
 
 export const clearPlaybackPosition = (): void => {
