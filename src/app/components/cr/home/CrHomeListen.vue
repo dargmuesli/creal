@@ -74,30 +74,15 @@ const own = computed(() => mixes.filter(({ isOwn }) => isOwn))
 const featured = computed(() =>
   mixes.find(({ fileName }) => fileName === FEATURED_MIX),
 )
-// Bounce, Future House and Trap Mix
+// Bounce, Trap and Future House Mix
 const more = computed(() =>
-  ['2026-06-16', '2018-07-01', '2022-05-20']
+  ['2026-06-16', '2022-05-20', '2018-07-01']
     .map((day) => own.value.find(({ fileName }) => fileName.startsWith(day)))
     .filter((mix) => !!mix),
 )
-const credit = computed(() => {
-  const mix = featured.value
-
-  if (!mix) return
-
-  const facts = [
-    'Karlsruhe',
-    mix.date,
-    mix.duration && formatDuration(mix.duration),
-  ]
-    .filter(Boolean)
-    .join(', ')
-
-  return [
-    `${facts}.`,
-    mix.videos.length ? `${t('credit')}. ${t('flashing')}` : t('credit'),
-  ].join(' ')
-})
+const credit = computed(
+  () => featured.value && `Karlsruhe, ${featured.value.date}. ${t('credit')}.`,
+)
 const isAudio = computed(
   () =>
     !!featured.value && isCurrent(featured.value, 'audio') && store.isPlaying,
@@ -112,7 +97,6 @@ de:
   audioOnly: Nur Audio
   credit: Visuals von Dalini, Video von LoungeControl
   failed: Die Sets konnten nicht geladen werden.
-  flashing: Enthält Lichtblitze.
   pauseAudio: Audio pausieren
   title: Reinhören
 en:
@@ -120,7 +104,6 @@ en:
   audioOnly: Audio only
   credit: Visuals by Dalini, video by LoungeControl
   failed: The sets didn’t load.
-  flashing: Contains flashing lights.
   pauseAudio: Pause audio
   title: Listen
 </i18n>
