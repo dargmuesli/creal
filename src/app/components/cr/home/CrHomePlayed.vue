@@ -32,5 +32,5 @@ de:
   title: Aufgelegt in
 en:
   all: All events
-  title: As seen in
+  title: Played in
 </i18n>
