@@ -132,13 +132,13 @@ const listen = (mix: MixItem) =>
 
 <i18n lang="yaml">
 de:
-  listen: Die Nacht nachhören
+  listen: Set nachhören
   sets: '{count} Sets'
   timeRange: '{start} bis {end} Uhr'
   timeStart: '{start} Uhr'
   website: Website zum Event
 en:
-  listen: Listen to this night
+  listen: Listen to this set
   sets: '{count} sets'
   timeRange: '{start} to {end}'
   timeStart: '{start}'
