@@ -45,7 +45,6 @@ const isSettingsOpen = useConsentSettings()
 
 const openSettings = () => {
   isSettingsOpen.value = true
-  window.scrollTo({ top: 0 })
 }
 </script>
 

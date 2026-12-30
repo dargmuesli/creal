@@ -6,6 +6,18 @@ import {
 import { PAGE_READY } from '@dargmuesli/nuxt-vio-testing/e2e/utils/constants'
 import { expect } from '@playwright/test'
 
+// TODO: remove once the fixture reads the configured ids, as the consent panel covers the page otherwise
+vioTest.beforeEach(async ({ defaultPage }) => {
+  await defaultPage.page.context().addCookies([
+    {
+      domain: 'app.localhost',
+      name: 'ncc_c',
+      path: '/',
+      value: 'ctgasentry',
+    },
+  ])
+})
+
 for (const path of ['/contact', '/events', '/sets', '/rider']) {
   vioTest.describe(path, () => {
     testA11y(path)

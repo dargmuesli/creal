@@ -8,6 +8,18 @@ import {
 import { PAGE_READY } from '@dargmuesli/nuxt-vio-testing/e2e/utils/constants'
 import { expect } from '@playwright/test'
 
+// TODO: remove once the fixture reads the configured ids, as the consent panel covers the page otherwise
+vioTest.beforeEach(async ({ defaultPage }) => {
+  await defaultPage.page.context().addCookies([
+    {
+      domain: 'app.localhost',
+      name: 'ncc_c',
+      path: '/',
+      value: 'ctgasentry',
+    },
+  ])
+})
+
 const PAGE_PATH = '/'
 
 testA11y(PAGE_PATH)
@@ -57,6 +69,7 @@ vioTest.describe('internationalization', () => {
 
 vioTest.describe('visual regression', () => {
   vioTest('displays the cookie banner', async ({ page }) => {
+    await page.context().clearCookies()
     await page.goto('/')
     await PAGE_READY({ page, options: { cookieControl: false } })
     await expect(page).toHaveScreenshot()

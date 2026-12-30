@@ -47,7 +47,6 @@ onMounted(() => {
 
 // initialization
 useAppLayout()
-usePolyfills()
 useSchemaOrg([
   defineWebSite({
     description: siteConfig.description,

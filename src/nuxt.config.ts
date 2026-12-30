@@ -1,7 +1,11 @@
 import { VIO_NUXT_BASE_CONFIG } from '@dargmuesli/nuxt-vio/node/static/index.ts'
 import { defu } from 'defu'
 
-import { SITE_NAME, PRODUCTION_HOST } from './shared/utils/constants.ts'
+import {
+  PRODUCTION_HOST,
+  SENTRY_COOKIE_ID,
+  SITE_NAME,
+} from './shared/utils/constants.ts'
 
 export default defineNuxtConfig(
   defu(
@@ -59,9 +63,16 @@ export default defineNuxtConfig(
 
       // modules
       colorMode: {
+        persistOnLoad: false, // there is only one look to remember
         preference: 'dark',
       },
       cookieControl: {
+        cookies: {
+          necessary: [],
+          optional: [
+            { id: SENTRY_COOKIE_ID, name: 'Sentry' }, // has vio start it with consent only
+          ],
+        },
         isControlButtonEnabled: false,
         isCssEnabled: false, // CrConsent draws the dialog
       },
