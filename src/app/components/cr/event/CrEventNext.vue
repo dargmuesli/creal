@@ -13,7 +13,11 @@
       <h2 class="title-3">{{ getEventPlace(event) }}</h2>
       <p class="small text-mute mt-1.5">{{ details }}</p>
     </div>
-    <CrButton class="max-md:col-span-2" @click="addToCalendar">
+    <CrButton
+      class="max-md:col-span-2"
+      external
+      :to="`/api/events/${event.id}/creal.ics?locale=${locale}`"
+    >
       {{ t('addToCalendar') }}
     </CrButton>
   </article>
@@ -23,7 +27,7 @@
 const { events } = defineProps<{ events: EventItem[] }>()
 
 const now = useNow()
-const { t } = useI18n()
+const { locale, t } = useI18n()
 
 const event = computed(() => getAnnouncedEvent(events, now.value))
 const gig = computed(() => event.value && getNextGig(event.value, now.value))
@@ -43,45 +47,6 @@ const details = computed(() => {
     .filter(Boolean)
     .join(', ')
 })
-
-const toCalendarTime = (date: Date) =>
-  date.toISOString().replace(/[-:]|\.\d{3}/g, '')
-const escapeText = (text: string) =>
-  text.replace(/[\\;,]/g, '\\$&').replace(/\r?\n/g, '\\n')
-
-const addToCalendar = () => {
-  const { gigs, title, url } = event.value!
-  const place = getEventPlace(event.value!)
-  const lines = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//DJ cReal//Events//EN',
-    ...gigs
-      .filter(({ end }) => now.value < end)
-      .flatMap(({ end, id, start }) => [
-        'BEGIN:VEVENT',
-        `UID:${id}@creal`,
-        `DTSTAMP:${toCalendarTime(new Date())}`,
-        `DTSTART:${toCalendarTime(start)}`,
-        `DTEND:${toCalendarTime(end)}`,
-        `SUMMARY:${escapeText(['cReal', title ?? place].join(', '))}`,
-        `LOCATION:${escapeText(place)}`,
-        ...(url ? [`URL:${url}`] : []),
-        'END:VEVENT',
-      ]),
-    'END:VCALENDAR',
-  ]
-  const link = document.createElement('a')
-
-  // eslint-disable-next-line compat/compat -- Opera Mini runs no client code
-  link.href = URL.createObjectURL(
-    new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar' }),
-  )
-  link.download = `creal-${gig.value!.day}.ics`
-  link.click()
-  // eslint-disable-next-line compat/compat -- Opera Mini runs no client code
-  URL.revokeObjectURL(link.href)
-}
 </script>
 
 <i18n lang="yaml">

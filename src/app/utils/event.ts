@@ -1,9 +1,10 @@
 import type { CrealEvent } from '#shared/types/creal'
 import type { CollectionItem } from '@dargmuesli/nuxt-vio/shared/types/fetch'
 
+import { TYPICAL_SET_LENGTH_MS } from '#shared/utils/constants'
+
 // Dates are those at the venue, not the visitor's. All events so far took place in Germany, one elsewhere needs a time zone field in Strapi.
 const TIME_ZONE = 'Europe/Berlin'
-const TYPICAL_SET_LENGTH_MS = 2 * 60 * 60 * 1000
 
 export type EventStatus = 'live' | 'past' | 'upcoming'
 
