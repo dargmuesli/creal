@@ -84,6 +84,7 @@ export const usePlayer = () => {
     const isOtherMix = !isSameMix(mix, store.mix)
 
     unload()
+    if (isOtherMix) store.isRevealed = false
     store.mix = mix
     store.mode = mode
     store.status = 'loading'

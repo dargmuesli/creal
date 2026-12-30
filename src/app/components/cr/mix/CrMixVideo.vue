@@ -23,7 +23,7 @@
       </button>
     </template>
     <div
-      v-else
+      v-else-if="store.isRevealed"
       class="absolute inset-x-0 bottom-0 z-20 flex items-center gap-4 bg-linear-to-t from-black/85 to-transparent px-6 pt-10 pb-4"
     >
       <CrPlayerToggle />

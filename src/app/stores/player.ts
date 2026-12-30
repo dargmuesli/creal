@@ -12,6 +12,10 @@ export type VideoStage = 'dock' | 'page' | 'full'
 export const usePlayerStore = defineStore('player', () => {
   const duration = ref(0)
   const isExpanded = ref(false)
+  /** Whether the video may be seen, which the strobe warning decides. */
+  const isRevealed = ref(false)
+  /** Whether the strobe warning is in view, which nothing may cover. */
+  const isWarning = ref(false)
   const mix = shallowRef<MixItem>()
   const mode = ref<PlayerMode>('audio')
   const queue = shallowRef<MixItem[]>([])
@@ -39,6 +43,8 @@ export const usePlayerStore = defineStore('player', () => {
     isExpanded,
     isLoaded,
     isPlaying,
+    isRevealed,
+    isWarning,
     mix,
     mode,
     queue,

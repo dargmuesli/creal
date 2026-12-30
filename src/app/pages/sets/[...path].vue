@@ -235,7 +235,7 @@ de:
   allMixes: Alle Sets
   date: Datum
   download: Herunterladen, {size}
-  flashing: Das Video enthält Lichtblitze.
+  flashing: Das Video enthält Stroboskopeffekte.
   fromStart: Von Anfang an
   fromTime: Ab {time}
   length: Länge

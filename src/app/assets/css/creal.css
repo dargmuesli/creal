@@ -132,6 +132,17 @@
   }
 }
 
+/* The strobe warning's line fills while it is to be read. */
+@utility warning-line {
+  animation: warning-line linear both;
+}
+
+@keyframes warning-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 @keyframes photo-settle {
   from {
     scale: 1.07;

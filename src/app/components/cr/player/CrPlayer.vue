@@ -8,8 +8,8 @@
       v-on="mediaListeners"
     />
     <div
-      v-show="stageRect && store.isLoaded"
-      class="overflow-hidden bg-black"
+      v-show="isVideoShown"
+      class="overflow-clip bg-black"
       :class="
         stageName === 'dock'
           ? 'pointer-events-none fixed z-41'
@@ -21,11 +21,18 @@
       <video
         ref="video"
         class="h-full w-full object-cover"
+        :class="{ 'opacity-0': !store.isRevealed }"
         crossorigin="anonymous"
         playsinline
         preload="none"
         v-on="mediaListeners"
       />
+      <Transition
+        leave-active-class="transition-opacity duration-700 ease-out [&_[data-warning]]:opacity-0"
+        leave-to-class="opacity-0"
+      >
+        <CrPlayerWarning v-if="isVideoShown && !store.isRevealed" />
+      </Transition>
     </div>
     <CrPlayerFull v-if="store.isExpanded && store.mix" />
     <CrPlayerDock v-else-if="store.mix" ref="dock" :inert="isMenuOpen" />
@@ -122,6 +129,13 @@ const stageElement = computed(
   () => stageName.value && store.stages[stageName.value],
 )
 const stageRect = ref<Record<'height' | 'left' | 'top' | 'width', string>>()
+// The dock is too small for the warning, so its cover stays until the warning was read elsewhere.
+const isVideoShown = computed(
+  () =>
+    !!stageRect.value &&
+    store.isLoaded &&
+    (store.isRevealed || stageName.value !== 'dock'),
+)
 const updateStageRect = () => {
   const rect = stageElement.value?.getBoundingClientRect()
   const isFixed = stageName.value === 'dock'
